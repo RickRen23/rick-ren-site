@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" role="img" aria-labelledby="title desc">
+  <title id="title">A coffee mug deformed into a torus</title>
+  <desc id="desc">Line drawing of a coffee mug, a deformation arrow, and a torus. Both surfaces have one hole.</desc>
+  <defs>
+    <radialGradient id="bg" cx="55%" cy="35%" r="80%">
+      <stop offset="0%" stop-color="#151d1d"/>
+      <stop offset="100%" stop-color="#080b0c"/>
+    </radialGradient>
+    <linearGradient id="stroke" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e6eadf"/>
+      <stop offset="55%" stop-color="#b8c8b8"/>
+      <stop offset="100%" stop-color="#7f9a85"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="7" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#d6dfcd" stroke-opacity=".045"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="620" rx="18" fill="url(#bg)"/>
+  <rect width="1200" height="620" rx="18" fill="url(#grid)"/>
+  <rect x="1" y="1" width="1198" height="618" rx="18" fill="none" stroke="#d6dfcd" stroke-opacity=".12"/>
+
+  <text x="64" y="62" fill="#d6dfcd" font-family="'Instrument Sans', Arial, sans-serif" font-size="13" letter-spacing="4">TOPOLOGY / FIGURE 01</text>
+  <text x="64" y="110" fill="#ece9e3" font-family="Georgia, 'Times New Roman', serif" font-size="38" font-style="italic">The mug is a torus.</text>
+  <text x="64" y="143" fill="#8e9c91" font-family="'Instrument Sans', Arial, sans-serif" font-size="14">Stretch it, bend it, but do not tear it or glue new points together.</text>
+
+  <g fill="none" stroke="url(#stroke)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)">
+    <!-- mug body -->
+    <path d="M132 270 Q132 250 154 250 H330 Q352 250 352 272 V420 Q352 462 310 462 H174 Q132 462 132 420 Z"/>
+    <path d="M154 276 H330" stroke-opacity=".55"/>
+    <ellipse cx="242" cy="276" rx="88" ry="18" stroke-opacity=".75"/>
+    <path d="M170 300 Q242 324 314 300" stroke-opacity=".28"/>
+    <!-- handle -->
+    <path d="M352 296 Q428 296 428 360 Q428 424 352 424"/>
+    <path d="M352 316 Q404 316 404 360 Q404 404 352 404" stroke-opacity=".55"/>
+    <!-- steam -->
+    <path d="M206 226 Q192 204 210 186 Q228 168 214 144" stroke-opacity=".38" stroke-width="1.8"/>
+    <path d="M248 218 Q234 194 252 176 Q270 158 256 132" stroke-opacity=".28" stroke-width="1.8"/>
+    <path d="M290 226 Q276 204 294 186 Q312 168 298 144" stroke-opacity=".2" stroke-width="1.8"/>
+  </g>
+
+  <g fill="none" stroke="#d6dfcd" stroke-opacity=".45" stroke-width="1.3">
+    <path d="M484 352 H554" marker-end="none"/>
+    <path d="M548 345 L562 352 L548 359" fill="none"/>
+    <path d="M590 352 H660"/>
+    <path d="M654 345 L668 352 L654 359" fill="none"/>
+  </g>
+  <text x="480" y="316" fill="#8e9c91" font-family="'Instrument Sans', Arial, sans-serif" font-size="11" letter-spacing="2">DEFORM</text>
+  <text x="480" y="390" fill="#5f6d63" font-family="'Instrument Sans', Arial, sans-serif" font-size="10" letter-spacing="1.4">NO CUTTING</text>
+
+  <g fill="none" stroke="url(#stroke)" stroke-width="2.4" stroke-linecap="round" filter="url(#glow)">
+    <ellipse cx="904" cy="352" rx="198" ry="116"/>
+    <ellipse cx="904" cy="352" rx="72" ry="30"/>
+    <path d="M760 302 Q904 246 1048 302" stroke-opacity=".4"/>
+    <path d="M748 352 Q904 392 1060 352" stroke-opacity=".3"/>
+    <path d="M760 402 Q904 458 1048 402" stroke-opacity=".4"/>
+    <path d="M832 240 Q806 352 832 464" stroke-opacity=".25"/>
+    <path d="M976 240 Q1002 352 976 464" stroke-opacity=".25"/>
+  </g>
+  <text x="818" y="510" fill="#8e9c91" font-family="'Instrument Sans', Arial, sans-serif" font-size="11" letter-spacing="2">GENUS 1</text>
+  <text x="818" y="532" fill="#5f6d63" font-family="'Instrument Sans', Arial, sans-serif" font-size="10">one hole, no boundary</text>
+
+  <g fill="none" stroke="#d6dfcd" stroke-opacity=".3">
+    <path d="M64 566 H1136"/>
+  </g>
+  <text x="64" y="596" fill="#5f6d63" font-family="'Instrument Sans', Arial, sans-serif" font-size="11" letter-spacing="1.5">A HOMEOMORPHISM PRESERVES THE HOLE, NOT THE CUP.</text>
+</svg>

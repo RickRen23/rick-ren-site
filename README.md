@@ -1,0 +1,153 @@
+# Rick Ren — personal site
+
+Live site: <https://rickren23.github.io/rick-ren-site/>
+
+A quiet, mathematics-minded personal website: a night-sky hero, a parameterized
+trace of the Riemann zeta function along the critical line, essays on topology
+and software, photographs, and a small contact page. The “Read the notes” button
+leads to the separate math notebook. Built as a fully static site so it can live
+on Vercel, GitHub Pages, or any plain file host.
+
+## Stack
+
+- Next.js 16.5 (App Router) with `output: "export"`
+- React 19.3 and TypeScript (strict)
+- Plain CSS with custom properties; no UI framework
+- Markdown essays via `gray-matter`, `react-markdown`, `remark-gfm`, `rehype-highlight`, and `rehype-slug`
+- Fonts: Newsreader and Instrument Sans, self-hosted with Fontsource
+
+## Local development
+
+Requirements: Node.js 24+ and npm.
+
+```bash
+npm install
+npm run dev
+```
+
+Open <http://localhost:3000>.
+
+## Build and preview
+
+```bash
+npm run build
+npm run preview
+```
+
+`npm run build` writes the static site to `out/` and runs
+`scripts/postbuild.mjs`, which creates the RSC payload aliases needed by
+client-side navigation in a static export. `npm run preview` (or `npm start`)
+serves `out/` at <http://127.0.0.1:4173> with no extra dependencies.
+
+Useful checks:
+
+```bash
+npm run typecheck
+```
+
+The Playwright smoke test expects Chrome and a local copy of `playwright-core`:
+
+```bash
+npm install --prefix .tmp/pw --cache .npm-cache --no-audit --no-fund --no-save playwright-core@1.65.2
+npm run smoke
+```
+
+It checks the home page, the external notebook link, theme switch, search, the
+Riemann play/pause and parameter scrubber, photo lightbox, topology figures,
+mobile menu, reduced motion, and horizontal overflow at 1440 / 768 / 390 px.
+Screenshots and `report.json` are written to `screenshots/`.
+
+## Project map
+
+```text
+src/app/          routes, layout, global CSS, metadata, sitemap, robots
+src/components/   header, footer, hero, search, theme, photos, book-keeping
+src/components/riemann/  ζ(s) critical-line animation
+src/content/      site config, essays, photo credits, Riemann copy
+src/lib/          posts, search, moon phase, asset paths, shared types
+scripts/          static server, smoke test, RSC aliases, asset generators
+public/           images, OG card, favicon, .nojekyll
+```
+
+## Editing content
+
+- **Site identity, nav, email:** `src/content/site.ts`
+- **Math notebook button:** the hero’s “Read the notes” link lives in
+  `src/components/Hero.tsx` and points to
+  <https://rickren23.github.io/Rick-s-Math-Note/>.
+- **Essays:** add a Markdown file to `src/content/writing/`. Frontmatter needs
+  `title`, `description`, `date`, and `tags`; an optional Chinese epigraph can
+  be included in the body.
+- **Photos:** replace the WebP files in `public/images/photos/`, then update
+  `src/content/photos.ts` with the real credit, license, source URL, alt text,
+  and caption. Keep `CREDITS.md` in sync.
+- **Riemann section:** copy and zero list live in `src/content/riemann.ts`; the
+  ζ(s) domain-coloring backdrop is `public/images/zeta-domain.webp`, with the
+  critical-line trace in `src/content/zeta-critical-line.json`.
+- **Contact:** the address is intentionally a placeholder
+  (`hello@rickren.example`). Replace it in `src/content/site.ts` before
+  publishing. The form opens the visitor's mail app; there is no backend.
+
+### Regenerating the ζ(s) image
+
+The checked-in image and JSON are enough to build. To regenerate them:
+
+```bash
+python -m pip install --target .pydeps "mpmath>=1.3.0"
+PYTHONPATH=.pydeps python scripts/generate_zeta.py
+```
+
+The default render is 720×720 with six workers. If the environment blocks
+worker processes, use `--workers 1`; the script also falls back to sequential
+rendering automatically.
+
+## Deployment
+
+### Vercel
+
+Import the repository, keep the detected Next.js settings, and use
+`npm run build`. The project exports to `out/`; Vercel serves the static output.
+Set `NEXT_PUBLIC_BASE_PATH` only for a subpath deployment — leave it empty for a
+custom domain or a root deployment.
+
+### Any static host
+
+Run `npm run build`, then upload the **contents of `out/`**. Keep the
+`trailingSlash` layout (directory URLs end in `/`) and configure `404.html` as
+the not-found page. No Node server is required; `scripts/serve.mjs` is only a
+local convenience.
+
+### GitHub Pages
+
+For a project site at `https://<user>.github.io/<repo>/`:
+
+```bash
+# macOS / Linux
+NEXT_PUBLIC_BASE_PATH=/<repo> npm run build
+
+# PowerShell
+$env:NEXT_PUBLIC_BASE_PATH="/<repo>"; npm run build
+```
+
+Publish `out/` to the Pages branch (or use an Actions workflow). The build
+includes `public/.nojekyll`, so the `_next` directory is served. For a custom
+domain or a root site, leave `NEXT_PUBLIC_BASE_PATH` unset.
+
+## Before publishing
+
+- Replace `siteConfig.url` and `siteConfig.email`.
+- Add real social links to `siteConfig.socials` (currently empty).
+- Keep the Commons photo credits and license links accurate; replace the photos
+  with your own work whenever you prefer.
+- Replace or add your own writing; the four included essays are original sample
+  copy and can be deleted.
+- Update `CREDITS.md` if you change any third-party asset.
+
+## Notes
+
+- The site is deliberately client-light: the only client components are the
+  theme panel, search, starfield, clock/moon, gallery, reading progress, copy
+  button, mail form, and the Riemann critical-line animation.
+- The night/day/blue-hour themes persist in `localStorage` under `rr-theme`.
+- Motion respects `prefers-reduced-motion`; the starfield becomes a still field
+  and reveals stay visible.

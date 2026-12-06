@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+.tmp/
+.pydeps/
+screenshots/
+.pnpm-store/
+.pnpm-cache/
+.npm-cache/
+*.tsbuildinfo
+.DS_Store
+.env*.local
