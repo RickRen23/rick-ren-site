@@ -119,23 +119,27 @@ local convenience.
 
 ### GitHub Pages
 
-For a project site at `https://<user>.github.io/<repo>/`:
+This repository is live at <https://rickren23.github.io/rick-ren-site/>, served
+from the `gh-pages` branch. To rebuild that branch:
 
 ```bash
 # macOS / Linux
-NEXT_PUBLIC_BASE_PATH=/<repo> npm run build
+NEXT_PUBLIC_BASE_PATH=/rick-ren-site npm run build
 
 # PowerShell
-$env:NEXT_PUBLIC_BASE_PATH="/<repo>"; npm run build
+$env:NEXT_PUBLIC_BASE_PATH="/rick-ren-site"; npm run build
 ```
 
-Publish `out/` to the Pages branch (or use an Actions workflow). The build
-includes `public/.nojekyll`, so the `_next` directory is served. For a custom
-domain or a root site, leave `NEXT_PUBLIC_BASE_PATH` unset.
+Then publish the **contents of `out/`** to `gh-pages`. The build includes
+`public/.nojekyll`, so the `_next` directory is served. The checked-in
+`siteConfig.url` already points at this project site. For a custom domain or a
+root site, leave `NEXT_PUBLIC_BASE_PATH` unset and update `siteConfig.url`.
 
-## Before publishing
+## Before making it yours
 
-- Replace `siteConfig.url` and `siteConfig.email`.
+- The site URL is already set for GitHub Pages; replace `siteConfig.email`
+  (currently the `hello@rickren.example` placeholder) and any copy you want to
+  personalize.
 - Add real social links to `siteConfig.socials` (currently empty).
 - Keep the Commons photo credits and license links accurate; replace the photos
   with your own work whenever you prefer.
