@@ -1,0 +1,25 @@
+2:"$Sreact.fragment"
+3:"/rick-ren-site/_next/static/chunks/3x57e_qp9xjvp.js"
+4:I[39756,["$3"],"default"]
+5:I[37457,["$3"],"default"]
+a:I[22016,["$3"],""]
+b:I[97367,["$3"],"OutletBoundary"]
+c:"$Sreact.suspense"
+f:"ViewportBoundary"
+10:I[97367,["$3"],"$f"]
+11:"MetadataBoundary"
+12:I[97367,["$3"],"$11"]
+13:I[27201,["$3"],"IconMark"]
+7:X
+7:C
+8:X
+9:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","div",null,{"className":"not-found shell","children":["$","div",null,{"children":[["$","p",null,{"className":"not-found-code","children":"404"}],["$","h1",null,{"children":"This path leads into the fog."}],["$","p",null,{"children":"The page you were looking for is not here. It may have moved, or it may never have existed. Either way, there is still light back at the beginning."}],["$","$La",null,{"href":"/","className":"button","children":"Return to the light"}]]}]}],null,["$","$Lb",null,{"children":["$","$c",null,{"name":"Next.MetadataOutlet","children":"$@d"}]}]]}],"p":"$@e","v":null,"s":"$8"}}]]
+1:[["children",{"s":"/_not-found","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@6","v":"$7","s":"$8"},"c":"$Q9"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L10",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#111416","media":"(prefers-color-scheme: dark)"}],["$","meta","3",{"name":"theme-color","content":"#f2efe8","media":"(prefers-color-scheme: light)"}]]}],["$","$L12",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$c",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Rick Ren"}],["$","meta","1",{"name":"description","content":"Notes on mathematics, logic, and the long way around."}],["$","meta","2",{"name":"application-name","content":"Rick Ren"}],["$","meta","3",{"name":"author","content":"Rick Ren"}],["$","meta","4",{"name":"creator","content":"Rick Ren"}],["$","link","5",{"rel":"canonical","href":"https://rickren23.github.io/rick-ren-site/"}],["$","meta","6",{"property":"og:title","content":"Rick Ren"}],["$","meta","7",{"property":"og:description","content":"Notes on mathematics, logic, and the long way around."}],["$","meta","8",{"property":"og:url","content":"https://rickren23.github.io/rick-ren-site/"}],["$","meta","9",{"property":"og:site_name","content":"Rick Ren"}],["$","meta","10",{"property":"og:locale","content":"en_US"}],["$","meta","11",{"property":"og:image","content":"https://rickren23.github.io/rick-ren-site/og.png"}],["$","meta","12",{"property":"og:image:width","content":"1200"}],["$","meta","13",{"property":"og:image:height","content":"630"}],["$","meta","14",{"property":"og:image:alt","content":"Rick Ren — Notes on mathematics, logic, and the long way around."}],["$","meta","15",{"property":"og:type","content":"website"}],["$","meta","16",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","17",{"name":"twitter:title","content":"Rick Ren"}],["$","meta","18",{"name":"twitter:description","content":"Notes on mathematics, logic, and the long way around."}],["$","meta","19",{"name":"twitter:image","content":"https://rickren23.github.io/rick-ren-site/og.png"}],["$","link","20",{"rel":"icon","href":"/rick-ren-site/icon.svg"}],["$","$L13","21",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@14","v":null,"s":"$8"}},"u":"$@15","b":"zFFcK36rYqKmtrzrP9vm-"}
+d:null
+15:true
+8:300
+8:C
+6:"$undefined"
+14:"$undefined"
+e:"$undefined"

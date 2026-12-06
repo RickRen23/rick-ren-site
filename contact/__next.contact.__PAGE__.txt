@@ -1,0 +1,27 @@
+2:"$Sreact.fragment"
+3:"/rick-ren-site/_next/static/chunks/3x57e_qp9xjvp.js"
+4:I[39756,["$3"],"default"]
+5:I[37457,["$3"],"default"]
+a:"/rick-ren-site/_next/static/chunks/1oy5kdernl59i.js"
+b:I[82167,["$3","$a"],"default"]
+c:I[65254,["$3","$a"],"default"]
+d:I[97367,["$3"],"OutletBoundary"]
+e:"$Sreact.suspense"
+11:"ViewportBoundary"
+12:I[97367,["$3"],"$11"]
+13:"MetadataBoundary"
+14:I[97367,["$3"],"$13"]
+15:I[27201,["$3"],"IconMark"]
+7:X
+7:C
+8:X
+9:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[[["$","header",null,{"className":"page-hero shell","children":[["$","p",null,{"className":"eyebrow page-kicker","children":"Contact"}],["$","h1",null,{"className":"page-title","children":["Send a little ",["$","em",null,{"children":"light"}],"."]}],["$","p",null,{"className":"page-lede","children":"A question, a correction, a good book, a photograph of the sky where you are — all welcome. The inbox is small and slow on purpose."}]]}],["$","section",null,{"className":"section","aria-label":"Contact form","children":["$","div",null,{"className":"shell contact-grid","children":[["$","div",null,{"children":[["$","p",null,{"className":"eyebrow","children":"Before you write"}],["$","h2",null,{"className":"contact-lead","children":["A small inbox, ",["$","em",null,{"children":"slowly"}],"."]}],["$","p",null,{"className":"contact-copy","children":"I read everything and reply when I can. For time-sensitive things, say so in the subject line. For everything else, a little patience is part of the medium."}],["$","a",null,{"className":"contact-email","href":"mailto:hello@rickren.example","children":"hello@rickren.example"}],["$","$Lb",null,{"email":"hello@rickren.example"}],["$","div",null,{"className":"contact-note","children":["$","span",null,{"children":"Prefer email? Write directly. This form opens your mail app with the note prefilled — nothing is sent to a server."}]}]]}],["$","$Lc",null,{"email":"hello@rickren.example"}]]}]}]],[["$","script","script-0",{"src":"/rick-ren-site/_next/static/chunks/1oy5kdernl59i.js","async":true}]],["$","$Ld",null,{"children":["$","$e",null,{"name":"Next.MetadataOutlet","children":"$@f"}]}]]}],"p":"$@10","v":null,"s":"$8"}}]]
+1:[["children",{"s":"contact","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@6","v":"$7","s":"$8"},"c":"$Q9"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L12",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#111416","media":"(prefers-color-scheme: dark)"}],["$","meta","3",{"name":"theme-color","content":"#f2efe8","media":"(prefers-color-scheme: light)"}]]}],["$","$L14",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$e",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Contact — Rick Ren"}],["$","meta","1",{"name":"description","content":"Send a note to Rick Ren — questions, books, and photographs of the sky are welcome."}],["$","meta","2",{"name":"application-name","content":"Rick Ren"}],["$","meta","3",{"name":"author","content":"Rick Ren"}],["$","meta","4",{"name":"creator","content":"Rick Ren"}],["$","link","5",{"rel":"canonical","href":"https://rickren23.github.io/rick-ren-site/contact/"}],["$","meta","6",{"property":"og:title","content":"Rick Ren"}],["$","meta","7",{"property":"og:description","content":"Notes on mathematics, logic, and the long way around."}],["$","meta","8",{"property":"og:url","content":"https://rickren23.github.io/rick-ren-site/"}],["$","meta","9",{"property":"og:site_name","content":"Rick Ren"}],["$","meta","10",{"property":"og:locale","content":"en_US"}],["$","meta","11",{"property":"og:image","content":"https://rickren23.github.io/rick-ren-site/og.png"}],["$","meta","12",{"property":"og:image:width","content":"1200"}],["$","meta","13",{"property":"og:image:height","content":"630"}],["$","meta","14",{"property":"og:image:alt","content":"Rick Ren — Notes on mathematics, logic, and the long way around."}],["$","meta","15",{"property":"og:type","content":"website"}],["$","meta","16",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","17",{"name":"twitter:title","content":"Rick Ren"}],["$","meta","18",{"name":"twitter:description","content":"Notes on mathematics, logic, and the long way around."}],["$","meta","19",{"name":"twitter:image","content":"https://rickren23.github.io/rick-ren-site/og.png"}],["$","link","20",{"rel":"icon","href":"/rick-ren-site/icon.svg"}],["$","$L15","21",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@16","v":null,"s":"$8"}},"u":"$@17","b":"zFFcK36rYqKmtrzrP9vm-"}
+f:null
+17:true
+8:300
+8:C
+6:"$undefined"
+16:"$undefined"
+10:"$undefined"

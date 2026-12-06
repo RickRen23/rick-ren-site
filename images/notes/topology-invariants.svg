@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" role="img" aria-labelledby="title desc">
+  <title id="title">A sphere and a torus have different Euler characteristics</title>
+  <desc id="desc">A triangulated sphere with Euler characteristic two beside a triangulated torus with Euler characteristic zero.</desc>
+  <defs>
+    <radialGradient id="bg2" cx="48%" cy="32%" r="86%">
+      <stop offset="0%" stop-color="#121b1b"/>
+      <stop offset="100%" stop-color="#080b0c"/>
+    </radialGradient>
+    <linearGradient id="line2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e6eadf"/>
+      <stop offset="60%" stop-color="#b8c8b8"/>
+      <stop offset="100%" stop-color="#7f9a85"/>
+    </linearGradient>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="grid2" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#d6dfcd" stroke-opacity=".04"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="620" rx="18" fill="url(#bg2)"/>
+  <rect width="1200" height="620" rx="18" fill="url(#grid2)"/>
+  <rect x="1" y="1" width="1198" height="618" rx="18" fill="none" stroke="#d6dfcd" stroke-opacity=".12"/>
+
+  <text x="64" y="62" fill="#d6dfcd" font-family="'Instrument Sans', Arial, sans-serif" font-size="13" letter-spacing="4">TOPOLOGY / FIGURE 02</text>
+  <text x="64" y="110" fill="#ece9e3" font-family="Georgia, 'Times New Roman', serif" font-size="38" font-style="italic">What survives the deformation?</text>
+  <text x="64" y="143" fill="#8e9c91" font-family="'Instrument Sans', Arial, sans-serif" font-size="14">Local data changes. A global invariant does not.</text>
+
+  <g fill="none" stroke="url(#line2)" stroke-width="2" stroke-linecap="round" filter="url(#soft)">
+    <ellipse cx="298" cy="344" rx="150" ry="150"/>
+    <ellipse cx="298" cy="344" rx="150" ry="46" stroke-opacity=".5"/>
+    <ellipse cx="298" cy="344" rx="150" ry="98" stroke-opacity=".3"/>
+    <ellipse cx="298" cy="344" rx="58" ry="150" stroke-opacity=".5"/>
+    <ellipse cx="298" cy="344" rx="108" ry="150" stroke-opacity=".3"/>
+    <path d="M148 344 H448" stroke-opacity=".25"/>
+    <path d="M298 194 V494" stroke-opacity=".3"/>
+    <path d="M190 217 L406 471" stroke-opacity=".22"/>
+    <path d="M406 217 L190 471" stroke-opacity=".22"/>
+    <!-- a few triangle chords -->
+    <path d="M186 278 L298 246 L410 278" stroke-opacity=".45"/>
+    <path d="M186 410 L298 442 L410 410" stroke-opacity=".45"/>
+    <path d="M240 214 L252 344 L240 474" stroke-opacity=".38"/>
+    <path d="M356 214 L344 344 L356 474" stroke-opacity=".38"/>
+  </g>
+  <text x="214" y="540" fill="#ece9e3" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-style="italic">S²</text>
+  <text x="350" y="540" fill="#8e9c91" font-family="'Instrument Sans', Arial, sans-serif" font-size="12" letter-spacing="2">χ = 2</text>
+  <text x="214" y="566" fill="#5f6d63" font-family="'Instrument Sans', Arial, sans-serif" font-size="10">no holes, no boundary</text>
+
+  <g fill="none" stroke="url(#line2)" stroke-width="2" stroke-linecap="round" filter="url(#soft)">
+    <ellipse cx="896" cy="344" rx="190" ry="112"/>
+    <ellipse cx="896" cy="344" rx="66" ry="27"/>
+    <path d="M760 292 Q896 244 1032 292" stroke-opacity=".42"/>
+    <path d="M744 344 Q896 386 1048 344" stroke-opacity=".3"/>
+    <path d="M760 396 Q896 444 1032 396" stroke-opacity=".42"/>
+    <path d="M824 236 Q798 344 824 452" stroke-opacity=".32"/>
+    <path d="M968 236 Q994 344 968 452" stroke-opacity=".32"/>
+    <path d="M812 264 L896 312 L980 264" stroke-opacity=".42"/>
+    <path d="M812 424 L896 376 L980 424" stroke-opacity=".42"/>
+  </g>
+  <text x="810" y="540" fill="#ece9e3" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-style="italic">T²</text>
+  <text x="960" y="540" fill="#8e9c91" font-family="'Instrument Sans', Arial, sans-serif" font-size="12" letter-spacing="2">χ = 0</text>
+  <text x="810" y="566" fill="#5f6d63" font-family="'Instrument Sans', Arial, sans-serif" font-size="10">one hole, no boundary</text>
+
+  <g transform="translate(600 330)">
+    <circle r="116" fill="#0a0e0f" fill-opacity=".74" stroke="#d6dfcd" stroke-opacity=".16"/>
+    <text x="0" y="-20" fill="#d6dfcd" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-style="italic" text-anchor="middle">χ = V − E + F</text>
+    <text x="0" y="18" fill="#8e9c91" font-family="'Instrument Sans', Arial, sans-serif" font-size="10" letter-spacing="2" text-anchor="middle">THE SAME NUMBER, ALWAYS</text>
+    <text x="0" y="50" fill="#5f6d63" font-family="'Instrument Sans', Arial, sans-serif" font-size="9" letter-spacing="1.4" text-anchor="middle">TRIANGULATE. COUNT. FORGET.</text>
+  </g>
+
+  <g fill="none" stroke="#d6dfcd" stroke-opacity=".3">
+    <path d="M64 596 H1136"/>
+  </g>
+</svg>
