@@ -3,9 +3,8 @@
 Live site: <https://rickren23.github.io/rick-ren-site/>
 
 A quiet, mathematics-minded personal website: a night-sky hero, a parameterized
-trace of the Riemann zeta function along the critical line, essays on topology
-and software, photographs, and a small contact page. The “Read the notes” button
-leads to the separate math notebook. Built as a fully static site so it can live
+trace of the Riemann zeta function along the critical line, a scrollable notebook
+preview, essays, a mathematical gallery, and links to public work. Built as a fully static site so it can live
 on Vercel, GitHub Pages, or any plain file host.
 
 ## Stack
@@ -73,20 +72,31 @@ public/           images, OG card, favicon, .nojekyll
 
 - **Site identity, nav, email:** `src/content/site.ts`
 - **Math notebook button:** the hero’s “Read the notes” link lives in
-  `src/components/Hero.tsx` and points to
-  <https://rickren23.github.io/Rick-s-Math-Note/>.
+  `src/components/Hero.tsx` and opens `/notes/`. That page offers curated excerpts
+  and a direct link to <https://rickren23.github.io/Rick-s-Math-Note/>.
 - **Essays:** add a Markdown file to `src/content/writing/`. Frontmatter needs
   `title`, `description`, `date`, and `tags`; an optional Chinese epigraph can
   be included in the body.
-- **Photos:** replace the WebP files in `public/images/photos/`, then update
-  `src/content/photos.ts` with the real credit, license, source URL, alt text,
-  and caption. Keep `CREDITS.md` in sync.
+- **Notebook previews:** edit the curated excerpts in `src/content/notes.ts`.
+  These power the home/About readers, `/notes/`, related entries, and search.
+  Excerpts are stored locally; editing the separate Quartz notebook does not
+  automatically update them. Keep source and section URLs accurate.
+- **Gallery:** edit `src/content/gallery.ts`; current files live in
+  `public/images/gallery/`. Run `python scripts/generate_gallery.py` to regenerate
+  mathematical renderings, or `python scripts/fetch_gallery_photos.py` to fetch
+  the two credited photographs. Both scripts need Pillow; geometry also needs
+  NumPy. The old `/photos/` route remains an alias of `/gallery/` for bookmarks.
 - **Riemann section:** copy and zero list live in `src/content/riemann.ts`; the
   ζ(s) domain-coloring backdrop is `public/images/zeta-domain.webp`, with the
   critical-line trace in `src/content/zeta-critical-line.json`.
-- **Contact:** the address is intentionally a placeholder
-  (`hello@rickren.example`). Replace it in `src/content/site.ts` before
-  publishing. The form opens the visitor's mail app; there is no backend.
+- **Contact:** no email address or mail form is displayed. The contact page
+  links to the public notebook and GitHub, configured in `src/content/site.ts`.
+- **About:** the current study is Advanced Calculus; DRP reading is prospective,
+  on characteristic classes and *Taming of the Mapping Class Group*. There are
+  no invented projects or research affiliations.
+- **Surface convergence:** `src/components/SurfaceConvergence.tsx` animates
+  four colored squares merging into a genus-two surface. The geometry and
+  Canvas renderer live in `src/lib/surface-convergence.ts`.
 
 ### Regenerating the ζ(s) image
 
@@ -137,9 +147,8 @@ root site, leave `NEXT_PUBLIC_BASE_PATH` unset and update `siteConfig.url`.
 
 ## Before making it yours
 
-- The site URL is already set for GitHub Pages; replace `siteConfig.email`
-  (currently the `hello@rickren.example` placeholder) and any copy you want to
-  personalize.
+- The site URL is already set for GitHub Pages. Update the notebook/GitHub links
+  in `siteConfig` if those locations change.
 - Add real social links to `siteConfig.socials` (currently empty).
 - Keep the Commons photo credits and license links accurate; replace the photos
   with your own work whenever you prefer.
@@ -149,9 +158,9 @@ root site, leave `NEXT_PUBLIC_BASE_PATH` unset and update `siteConfig.url`.
 
 ## Notes
 
-- The site is deliberately client-light: the only client components are the
-  theme panel, search, starfield, clock/moon, gallery, reading progress, copy
-  button, mail form, and the Riemann critical-line animation.
+- Interactive components include the theme panel, search, starfield,
+  clock/moon, gallery, notebook readers, reading progress, the Riemann
+  critical-line animation, and the Advanced Calculus landscape.
 - The night/day/blue-hour themes persist in `localStorage` under `rr-theme`.
 - Motion respects `prefers-reduced-motion`; the starfield becomes a still field
   and reveals stay visible.

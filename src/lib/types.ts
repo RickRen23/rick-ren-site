@@ -30,7 +30,8 @@ export type SearchItem = {
   title: string;
   description: string;
   href: string;
-  type: "page" | "writing" | "photo" | "riemann";
+  keywords?: string;
+  type: "page" | "writing" | "note" | "visual" | "riemann";
 };
 
 

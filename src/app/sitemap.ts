@@ -10,7 +10,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const pages: MetadataRoute.Sitemap = [
     { url: `${base}/`, changeFrequency: "monthly", priority: 1 },
     { url: `${base}/writing/`, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${base}/photos/`, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${base}/notes/`, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${base}/gallery/`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${base}/about/`, changeFrequency: "yearly", priority: 0.5 },
     { url: `${base}/contact/`, changeFrequency: "yearly", priority: 0.5 },
   ];

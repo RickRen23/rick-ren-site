@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
+import NotebookPreview from "@/components/NotebookPreview";
+import RelatedNote from "@/components/RelatedNote";
 
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Rick Ren — mathematics, logic, AI, and computer engineering. A note on truth, structure, and the long way around.",
+    "Rick Ren — studying Advanced Calculus and preparing for DRP reading on characteristic classes and mapping class groups.",
   alternates: { canonical: "/about/" },
 };
 
@@ -15,58 +17,62 @@ export default function AboutPage() {
       <header className="page-hero shell">
         <p className="eyebrow page-kicker">About</p>
         <h1 className="page-title">
-          A logician in pursuit of <em>depth</em>.
+          Always another <em>why</em>.
         </h1>
         <p className="page-lede">
-          我是 Rick Ren，一个在数学逻辑与代码之间求真的人。I build quiet interfaces, read too
-          much about logic and philosophy, and take the long way around whenever the long way is
-          more interesting.
+          我是 Rick Ren。我喜欢追问一个结论为什么成立。I&apos;m a mathematics student
+          working through Advanced Calculus, with a growing interest in the structures behind the proofs.
         </p>
       </header>
 
       <section className="section" aria-labelledby="about-story">
-        <div className="shell about-grid">
+        <div className="shell about-grid about-grid-notebook">
           <Reveal>
-            <div className="about-portrait" aria-hidden="true">
-              <span />
-              <span />
-              <span />
-            </div>
+            <NotebookPreview initialNoteId="compactness" />
           </Reveal>
           <Reveal className="about-copy" delay={80}>
-            <p className="eyebrow">The short version</p>
-            <h2 id="about-story">Logic is a way of paying attention.</h2>
+            <p className="eyebrow">On my desk</p>
+            <h2 id="about-story">Definitions, then the difficult questions.</h2>
             <p>
-              I&apos;m a math student and a developer who loves the beauty of logic before the
-              answer arrives: the deep thinking, the sketches, the wrong turns that turn out to be
-              the inspiration.
+              My current study is Advanced Calculus: limits, continuity, compactness, and the
+              passage from the real line to normed spaces. I like the point where a familiar
+              theorem stops working and its hidden assumptions become visible.
             </p>
             <p>
-              My work lives between mathematics, AI, and computer engineering — enough proof to know
-              what is true, enough engineering to know what is buildable, and enough structural
-              taste to ask why it should exist at all. I care about quiet software: tools that
-              respect attention, load quickly, and do not mistake activity for progress.
+              I&apos;m also preparing to join a Directed Reading Program (DRP). The prospective
+              reading topics are characteristic classes and <em>Taming of the Mapping Class Group</em>.
+              This is the next direction I&apos;m getting ready to explore.
             </p>
             <p>
-              Somewhere between the theorem and the implementation, I keep a notebook of questions
-              that are better than their answers. I return to the same few ideas — necessity,
-              invariants, failure modes — until their shape becomes clear.
+              I keep a public notebook to make the reasoning explicit. A proof outline,
+              a counterexample, or an unfinished question can be a useful page in its own right.
             </p>
             <dl className="about-facts">
               <div>
-                <dt>Based</dt>
-                <dd>Somewhere with four seasons</dd>
+                <dt>Currently studying</dt>
+                <dd>Advanced Calculus</dd>
               </div>
               <div>
-                <dt>Working on</dt>
-                <dd>Small but useful things — and the large structures that make them necessary.</dd>
+                <dt>Preparing for</dt>
+                <dd>DRP · Characteristic classes / Taming of the Mapping Class Group</dd>
               </div>
               <div>
-                <dt>Currently reading</dt>
-                <dd>Proofs, systems, and the limits of both.</dd>
+                <dt>Working in public</dt>
+                <dd><Link href="/notes/">Rick&apos;s Math Note — proofs, problems, and revisions ↗</Link></dd>
               </div>
             </dl>
           </Reveal>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="about-reading">
+        <div className="shell about-copy">
+          <p className="eyebrow">A place to start</p>
+          <h2 id="about-reading">Three pages from the notebook.</h2>
+          <p>The best introduction to how I think is a piece of the work itself.</p>
+          <RelatedNote noteId="normed-spaces" />
+          <RelatedNote noteId="compactness" />
+          <RelatedNote noteId="analysis-problems" />
         </div>
       </section>
 

@@ -7,6 +7,7 @@ import rehypeSlug from "rehype-slug";
 import remarkGfm from "remark-gfm";
 import { ArrowLeft, ArrowRight } from "@/components/Icons";
 import ReadingProgress from "@/components/ReadingProgress";
+import RelatedNote from "@/components/RelatedNote";
 import { TagList } from "@/components/PostCard";
 import { formatDate, getAdjacentPosts, getPost, getPostMetas } from "@/lib/posts";
 import { asset } from "@/lib/assets";
@@ -69,6 +70,12 @@ export default async function PostPage({ params }: PageProps) {
             remarkPlugins={[remarkGfm]}
             rehypePlugins={[rehypeSlug, rehypeHighlight]}
             components={{
+              h2: ({ children, id }) => (
+                <>
+                  {post.slug === "a-small-map-of-the-shape-of-space" && id === "the-hole-is-not-a-thing" ? <RelatedNote noteId="normed-spaces" /> : null}
+                  <h2 id={id}>{children}</h2>
+                </>
+              ),
               img: ({ src, alt }) => (
                 <img
                   src={asset(typeof src === "string" ? src : "")}
@@ -81,6 +88,8 @@ export default async function PostPage({ params }: PageProps) {
             {post.content}
           </ReactMarkdown>
         </article>
+
+        {post.slug === "the-long-way-around" ? <RelatedNote noteId="analysis-problems" /> : null}
 
         <div className="article-footer">
           <TagList tags={post.tags} />

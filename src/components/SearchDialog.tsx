@@ -15,7 +15,8 @@ type Props = {
 const typeLabels: Record<SearchItem["type"], string> = {
   page: "Page",
   writing: "Writing",
-  photo: "Photo",
+  note: "Note",
+  visual: "Gallery",
   riemann: "Riemann",
 };
 
@@ -30,11 +31,19 @@ export default function SearchDialog({ open, items, onDismiss }: Props) {
   const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase();
     if (!needle) return items.slice(0, 9);
+    const terms = needle.split(/\s+/);
     return items
-      .filter((item) =>
-        `${item.title} ${item.description} ${item.type}`.toLowerCase().includes(needle),
-      )
-      .slice(0, 9);
+      .map((item) => {
+        const title = item.title.toLowerCase();
+        const haystack = `${title} ${item.description} ${item.keywords ?? ""} ${item.type}`.toLowerCase();
+        const matches = terms.every((term) => haystack.includes(term));
+        const score = terms.reduce((total, term) => total + (title.includes(term) ? 3 : item.description.toLowerCase().includes(term) ? 2 : 1), 0);
+        return { item, matches, score };
+      })
+      .filter((result) => result.matches)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 9)
+      .map((result) => result.item);
   }, [items, query]);
 
   useEffect(() => {
@@ -117,7 +126,7 @@ export default function SearchDialog({ open, items, onDismiss }: Props) {
                 close();
               }
             }}
-            placeholder="Search pages, notes, photographs…"
+            placeholder="Search notes, writing, mathematical images…"
             aria-label="Search"
             autoComplete="off"
           />

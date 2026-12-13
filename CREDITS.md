@@ -1,6 +1,31 @@
 # Credits
 
-## Photography
+## Current mathematical gallery
+
+The geometry is computed from mathematical parametrizations for this site,
+using `scripts/generate_gallery.py` (NumPy and Pillow):
+
+- `public/images/gallery/hopf-fibers.webp` — stereographic projections of Hopf
+  fibers `(cos(a)e^(it), sin(a)e^(i(t+b)))` on S³.
+- `public/images/gallery/trefoil-knot.webp` — a tube around the (2,3) torus knot.
+- `public/images/gallery/lorenz-attractor.webp` — a numerically integrated
+  Lorenz trajectory, σ = 10, ρ = 28, β = 8/3, fourth-order Runge–Kutta.
+- `public/images/zeta-domain.webp` — the existing computed zeta domain coloring.
+
+Two real photographs accompany the computed images. Both are resized to 1600px
+and converted to WebP, without changing the photographed writing.
+
+| File | Photographer | License | Source |
+| --- | --- | --- | --- |
+| `public/images/gallery/chalkboard-formulas.webp` | Roman Mager | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | [Formulas on an old blackboard](https://commons.wikimedia.org/wiki/File:Formulas_on_an_old_blackboard_(Unsplash).jpg) |
+| `public/images/gallery/chalkboard-cryptography.webp` | David Malone | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [Mathematics (cryptography) on a blackboard](https://commons.wikimedia.org/wiki/File:Mathematics_(cryptography)_on_a_blackboard.jpg) |
+
+Notebook excerpts in `src/content/notes.ts` are curated from Rick's own
+[published notebook](https://rickren23.github.io/Rick-s-Math-Note/), checked
+December 12, 2026. Some passages are shortened for the preview; each entry
+links to its complete source and relevant section.
+
+## Earlier photography assets (retained, no longer displayed)
 
 All photographs are from Wikimedia Commons and are used under the licenses
 listed below. Images were cropped and converted to WebP for this site; the
@@ -30,6 +55,9 @@ License texts:
   under the SIL Open Font License 1.1, self-hosted through Fontsource.
 
 ## Generated artwork
+
+- `src/components/SurfaceConvergence.tsx` — original geometric animation of
+  four squares converging into a surface with two openings.
 
 - `public/og.png` — original composition generated with Python and Pillow for
   this site.

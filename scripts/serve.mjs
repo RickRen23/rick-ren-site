@@ -5,6 +5,10 @@ import path from "node:path";
 const root = path.resolve(process.argv[2] ?? "out");
 const port = Number(process.argv[3] ?? 4173);
 const host = process.argv[4] ?? "127.0.0.1";
+// Preview both root builds and GitHub Pages builds from the same command.
+const indexFile = path.join(root, "index.html");
+const indexHtml = fs.existsSync(indexFile) ? fs.readFileSync(indexFile, "utf8") : "";
+const mountPath = indexHtml.match(/(?:src|href)="([^"\s]*)\/_next\//)?.[1] ?? "";
 
 const mime = {
   ".html": "text/html; charset=utf-8",
@@ -52,6 +56,14 @@ const server = http.createServer((req, res) => {
     return;
   }
 
+  if (mountPath && pathname === "/") {
+    res.writeHead(302, { Location: `${mountPath}/` });
+    res.end();
+    return;
+  }
+  if (mountPath && (pathname === mountPath || pathname.startsWith(`${mountPath}/`))) {
+    pathname = pathname.slice(mountPath.length) || "/";
+  }
   const relative = pathname.replace(/^\/+/, "");
   let file = path.resolve(root, relative);
   if (pathname.endsWith("/")) file = path.join(file, "index.html");
@@ -92,5 +104,5 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(port, host, () => {
-  console.log(`Serving ${root} at http://${host}:${port}`);
+  console.log(`Serving ${root} at http://${host}:${port}${mountPath}/`);
 });

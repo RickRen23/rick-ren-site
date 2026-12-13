@@ -20,16 +20,16 @@ export default function Hero() {
       <p className="hero-chinese">不问如何，先问为何。</p>
       <p className="hero-sub">ask not How, but Why</p>
 
+      <p className="hero-current">Currently studying <strong>Advanced Calculus</strong>.<br />Preparing for a DRP on characteristic classes &amp; mapping class groups.</p>
+
       <div className="hero-actions">
-        <a
-          href="https://rickren23.github.io/Rick-s-Math-Note/"
+        <Link
+          href="/notes/"
           className="button button-solid"
-          target="_blank"
-          rel="noreferrer"
         >
           Read the notes
           <ArrowUpRight width={15} height={15} />
-        </a>
+        </Link>
         <Link href="/about/" className="text-button">
           A little about me
         </Link>

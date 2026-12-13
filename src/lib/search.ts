@@ -1,4 +1,5 @@
-import { photos } from "@/content/photos";
+import { gallery } from "@/content/gallery";
+import { notebookNotes } from "@/content/notes";
 import { getPostMetas } from "@/lib/posts";
 import type { SearchItem } from "@/lib/types";
 
@@ -17,14 +18,21 @@ export function getSearchItems(): SearchItem[] {
       type: "page",
     },
     {
-      title: "Photos",
-      description: "A small collection of night skies and northern places.",
-      href: "/photos/",
+      title: "Gallery",
+      description: "Mathematical images, linked circles, strange attractors, and blackboards.",
+      href: "/gallery/",
+      type: "page",
+    },
+    {
+      title: "Notes",
+      description: "Advanced Calculus: selected pages from Rick's working mathematics notebook.",
+      href: "/notes/",
       type: "page",
     },
     {
       title: "About",
       description: "Mathematics, logic, AI, and the long way around.",
+      keywords: "Advanced Calculus DRP Directed Reading Program characteristic classes Taming of the Mapping Class Group",
       href: "/about/",
       type: "page",
     },
@@ -43,17 +51,34 @@ export function getSearchItems(): SearchItem[] {
     type: "writing",
   }));
 
-  const photoItems: SearchItem[] = photos.map((photo) => ({
-    title: photo.caption,
-    description: `${photo.location} · ${photo.credit} · ${photo.license}`,
-    href: "/photos/",
-    type: "photo",
+  const visualItems: SearchItem[] = gallery.map((visual) => ({
+    title: visual.title,
+    description: `${visual.topic} · ${visual.description}`,
+    href: `/gallery/#visual-${visual.id}`,
+    keywords: `${visual.kind} ${visual.credit}`,
+    type: "visual",
+  }));
+
+  const noteItems: SearchItem[] = notebookNotes.map((note) => ({
+    title: note.title,
+    description: `${note.course} · ${note.description}`,
+    href: `/notes/#note-${note.id}`,
+    keywords: `${note.tags.join(" ")} ${note.blocks.map((block) => block.text).join(" ")}`,
+    type: "note",
   }));
 
   return [
     ...pages,
     ...writing,
-    ...photoItems,
+    ...noteItems,
+    ...visualItems,
+    {
+      title: "Surface convergence",
+      description: "",
+      keywords: "topology geometry genus two double torus two openings colored squares 曲面 拓扑 方格 双孔",
+      href: "/#calculus",
+      type: "page",
+    },
     {
       title: "The Riemann function",
       description: "A parameterized animation of ζ(½ + it) along the critical line.",

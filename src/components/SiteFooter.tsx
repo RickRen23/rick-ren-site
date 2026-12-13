@@ -20,7 +20,7 @@ export default function SiteFooter() {
               {item.label}
             </Link>
           ))}
-          <a href={`mailto:${siteConfig.email}`}>Email</a>
+          <a href={siteConfig.github} target="_blank" rel="noreferrer">GitHub ↗</a>
         </div>
 
         <div className="footer-meta">
@@ -33,8 +33,8 @@ export default function SiteFooter() {
       </div>
       <div className="shell footer-bottom">
         <span>{siteConfig.location}</span>
-        <a href={`mailto:${siteConfig.email}`}>
-          {siteConfig.email}
+        <a href={siteConfig.notebook} target="_blank" rel="noreferrer">
+          Follow the notebook
           <ArrowUpRight width={13} height={13} />
         </a>
       </div>

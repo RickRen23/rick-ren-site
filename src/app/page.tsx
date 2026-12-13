@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Hero from "@/components/Hero";
-import PhotoGallery from "@/components/PhotoGallery";
+import MathGallery from "@/components/MathGallery";
+import NotebookPreview from "@/components/NotebookPreview";
 import PostCard from "@/components/PostCard";
 import Reveal from "@/components/Reveal";
 import SectionHead from "@/components/SectionHead";
 import RiemannPanel from "@/components/riemann/RiemannPanel";
-import { photos } from "@/content/photos";
+import SurfaceConvergence from "@/components/SurfaceConvergence";
+import { gallery } from "@/content/gallery";
 import { siteConfig } from "@/content/site";
 import { getPostMetas } from "@/lib/posts";
 
@@ -18,7 +20,7 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   const posts = getPostMetas().slice(0, 3);
-  const featuredPhotos = photos.slice(0, 3);
+  const featuredVisuals = gallery.slice(0, 3);
 
   return (
     <>
@@ -26,12 +28,15 @@ export default function HomePage() {
 
       <RiemannPanel />
 
+      <SurfaceConvergence />
+
       <section className="section" aria-labelledby="writing-home-title">
         <div className="shell">
           <Reveal>
             <SectionHead
               eyebrow="01 — Writing"
               title="Notes from the quiet side."
+              titleId="writing-home-title"
               href="/writing/"
               linkLabel="All writing"
             >
@@ -51,62 +56,58 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="photos-home-title">
+      <section className="section" aria-labelledby="gallery-home-title">
         <div className="shell">
           <Reveal>
             <SectionHead
-              eyebrow="02 — Photos"
-              title="A small map of the night."
-              href="/photos/"
-              linkLabel="All photographs"
+              eyebrow="02 — Gallery"
+              title="A feeling for structure."
+              titleId="gallery-home-title"
+              href="/gallery/"
+              linkLabel="Explore the gallery"
             >
               <p>
-                A few frames of aurora, cold water, and stars. The camera is mostly an excuse to
-                stand outside for a while.
+                Linked circles, knotted curves, and chalk on a blackboard.
+                A little mathematics you can enjoy before knowing its name.
               </p>
             </SectionHead>
           </Reveal>
           <Reveal delay={80}>
-            <PhotoGallery photos={featuredPhotos} />
+            <MathGallery visuals={featuredVisuals} />
           </Reveal>
           <div className="photos-note">
-            <span>Photographs from Wikimedia Commons, credited in place.</span>
-            <Link href="/photos/">See the collection</Link>
+            <span>Computed geometry and credited blackboard photographs.</span>
+            <Link href="/gallery/">See the collection</Link>
           </div>
         </div>
       </section>
 
       <section className="section" aria-labelledby="about-home-title">
-        <div className="shell about-grid">
+        <div className="shell about-grid about-grid-notebook">
           <Reveal>
-            <div className="about-portrait" aria-hidden="true">
-              <span />
-              <span />
-              <span />
-            </div>
+            <NotebookPreview />
           </Reveal>
           <Reveal className="about-copy" delay={80}>
             <p className="eyebrow">03 — About</p>
-            <h2 id="about-home-title">A logician in pursuit of depth.</h2>
+            <h2 id="about-home-title">Learning to ask better questions.</h2>
             <p>
-              I&apos;m Rick Ren — a math student and developer working between logic, AI, and
-              computer engineering. I care about the structure beneath the surface: the invariant,
-              the boundary, the reason a thing holds.
+              I&apos;m Rick Ren, a mathematics student interested in logic, geometry, and code.
+              Right now I&apos;m studying Advanced Calculus, following definitions and proofs
+              from the real line into more general spaces.
             </p>
             <p>
-              I build quiet interfaces, read too much about logic and philosophy, and take the long
-              way around whenever the long way is more interesting. This site is a notebook of that
-              detour.
+              I&apos;m preparing to join a Directed Reading Program (DRP), with prospective
+              reading on characteristic classes and <em>Taming of the Mapping Class Group</em>.
             </p>
             <p>
-              Away from the screen, I keep a notebook of questions that are better than their
-              answers, play piano, and train with more intensity than is strictly reasonable. Rigor
-              and noise, at different scales.
+              My notebook is where that work takes shape: explanations, counterexamples,
+              and problems that take more than one attempt. You can read a page alongside this introduction.
             </p>
             <p className="about-motto">Dive deep. Dive strong.</p>
             <Link href="/about/" className="text-button">
               More about me
             </Link>
+            <Link href="/notes/" className="text-button about-notes-link">Browse the working notes</Link>
           </Reveal>
         </div>
       </section>
@@ -117,18 +118,18 @@ export default function HomePage() {
             <div>
               <p className="eyebrow">04 — Contact</p>
               <h2 className="contact-lead" id="contact-home-title">
-                Send a little <em>light</em>.
+                Keep the questions <em>open</em>.
               </h2>
               <p className="contact-copy">
-                A question, a good book, a photograph of the sky where you are — all welcome. The
-                inbox is small and slow on purpose.
+                Follow the notebook as it grows, or find the code behind these pages.
+                Corrections and better arguments are always welcome.
               </p>
-              <a className="contact-email" href={`mailto:${siteConfig.email}`}>
-                {siteConfig.email}
+              <a className="text-button" href={siteConfig.github} target="_blank" rel="noreferrer">
+                Find me on GitHub ↗
               </a>
             </div>
             <div className="contact-note">
-              <span>For collaborations, corrections, or a quiet hello.</span>
+              <span>A few ways to follow the work.</span>
               <Link href="/contact/" className="text-button">
                 Contact page
               </Link>
