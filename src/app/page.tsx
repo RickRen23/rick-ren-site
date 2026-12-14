@@ -7,6 +7,7 @@ import PostCard from "@/components/PostCard";
 import Reveal from "@/components/Reveal";
 import SectionHead from "@/components/SectionHead";
 import RiemannPanel from "@/components/riemann/RiemannPanel";
+import RiemannSurface from "@/components/riemann/RiemannSurface";
 import SurfaceConvergence from "@/components/SurfaceConvergence";
 import { gallery } from "@/content/gallery";
 import { siteConfig } from "@/content/site";
@@ -27,6 +28,8 @@ export default function HomePage() {
       <Hero />
 
       <RiemannPanel />
+
+      <RiemannSurface />
 
       <SurfaceConvergence />
 

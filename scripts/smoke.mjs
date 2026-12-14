@@ -35,7 +35,11 @@ async function revealAll(page) {
 }
 
 await fs.mkdir(SHOTS, { recursive: true });
-const browser = await chromium.launch({ executablePath: CHROME, headless: true });
+const browser = await chromium.launch({
+  executablePath: CHROME,
+  headless: true,
+  args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"],
+});
 const context = await browser.newContext({
   viewport: { width: 1440, height: 1000 },
   colorScheme: "dark",
@@ -121,6 +125,23 @@ try {
   check(afterTrace.includes("40.00"), "Riemann parameter slider scrubs the path");
   await page.screenshot({ path: `${SHOTS}/riemann-flow-1440.png`, fullPage: false });
 
+  const surface = page.locator("#riemann-surface");
+  await surface.scrollIntoViewIfNeeded();
+  await page.locator(".rsp-scene.is-ready").waitFor({ timeout: 30000 });
+  check((await surface.locator(".rsp-canvas").count()) === 1, "Riemann surface canvas present");
+  check(
+    (await surface.getByRole("button", { name: "Pause surface rotation" }).count()) === 1,
+    "Riemann surface starts in motion",
+  );
+  await surface.getByRole("button", { name: "Pause surface rotation" }).click();
+  check(
+    (await surface.getByRole("button", { name: "Play surface rotation" }).count()) === 1,
+    "Riemann surface pauses",
+  );
+  await surface.getByRole("button", { name: "Reset surface view" }).click();
+  await page.waitForTimeout(300);
+  await surface.screenshot({ path: `${SHOTS}/riemann-surface-1440.png` });
+
   await open(page, "/gallery/");
   await revealAll(page);
   await page.screenshot({ path: `${SHOTS}/photos-1440.png`, fullPage: true });
@@ -183,7 +204,7 @@ try {
 
   for (const width of [390, 320]) {
     await page.setViewportSize({ width, height: 844 });
-    for (const route of ["/notes/", "/gallery/", "/about/", "/contact/"]) {
+    for (const route of ["/", "/notes/", "/gallery/", "/about/", "/contact/"]) {
       await open(page, route);
       check((await overflow(page)) <= 1, `${route} has no horizontal overflow at ${width}px`);
     }
@@ -206,6 +227,12 @@ try {
   await reducedPage.waitForLoadState("load");
   await reducedPage.waitForTimeout(500);
   check((await overflow(reducedPage)) <= 1, "reduced-motion home has no horizontal overflow");
+  await reducedPage.locator("#riemann-surface").scrollIntoViewIfNeeded();
+  await reducedPage.locator(".rsp-scene.is-ready").waitFor({ timeout: 30000 });
+  check(
+    (await reducedPage.getByRole("button", { name: "Play surface rotation" }).count()) === 1,
+    "reduced motion starts the Riemann surface paused",
+  );
   await reduced.close();
 
   const report = {

@@ -3,8 +3,9 @@
 Live site: <https://rickren23.github.io/rick-ren-site/>
 
 A quiet, mathematics-minded personal website: a night-sky hero, a parameterized
-trace of the Riemann zeta function along the critical line, a scrollable notebook
-preview, essays, a mathematical gallery, and links to public work. Built as a fully static site so it can live
+trace of the Riemann zeta function along the critical line, an interactive
+Riemann surface for `log z`, a scrollable notebook preview, essays, a mathematical
+gallery, and links to public work. Built as a fully static site so it can live
 on Vercel, GitHub Pages, or any plain file host.
 
 ## Stack
@@ -14,6 +15,7 @@ on Vercel, GitHub Pages, or any plain file host.
 - Plain CSS with custom properties; no UI framework
 - Markdown essays via `gray-matter`, `react-markdown`, `remark-gfm`, `rehype-highlight`, and `rehype-slug`
 - Fonts: Newsreader and Instrument Sans, self-hosted with Fontsource
+- Three.js 0.187, dynamically imported for the interactive Riemann surface
 
 ## Local development
 
@@ -52,8 +54,10 @@ npm run smoke
 ```
 
 It checks the home page, the external notebook link, theme switch, search, the
-Riemann play/pause and parameter scrubber, photo lightbox, topology figures,
-mobile menu, reduced motion, and horizontal overflow at 1440 / 768 / 390 px.
+ζ(s) play/pause and parameter scrubber, the 3D Riemann surface (render, orbit,
+pause/play, reset, reduced-motion start state), gallery lightbox, topology
+figures, mobile menu, reduced motion, and horizontal overflow at 1440 / 768 /
+390 / 320 px.
 Screenshots and `report.json` are written to `screenshots/`.
 
 ## Project map
@@ -61,7 +65,7 @@ Screenshots and `report.json` are written to `screenshots/`.
 ```text
 src/app/          routes, layout, global CSS, metadata, sitemap, robots
 src/components/   header, footer, hero, search, theme, photos, book-keeping
-src/components/riemann/  ζ(s) critical-line animation
+src/components/riemann/  ζ(s) critical-line animation and log z Riemann surface
 src/content/      site config, essays, photo credits, Riemann copy
 src/lib/          posts, search, moon phase, asset paths, shared types
 scripts/          static server, smoke test, RSC aliases, asset generators
@@ -89,6 +93,11 @@ public/           images, OG card, favicon, .nojekyll
 - **Riemann section:** copy and zero list live in `src/content/riemann.ts`; the
   ζ(s) domain-coloring backdrop is `public/images/zeta-domain.webp`, with the
   critical-line trace in `src/content/zeta-critical-line.json`.
+- **Riemann surface:** `src/components/riemann/RiemannSurface.tsx` renders the
+  helicoid `w = log z` over 2.5 turns with Three.js. Drag or use the arrow keys
+  to orbit, and use the on-canvas buttons to pause or reset. The copy and canvas
+  alt text are in `src/content/riemann.ts`. It has no generated image asset; if
+  WebGL is unavailable it falls back to a text panel.
 - **Contact:** no email address or mail form is displayed. The contact page
   links to the public notebook and GitHub, configured in `src/content/site.ts`.
 - **About:** the current study is Advanced Calculus; DRP reading is prospective,
@@ -160,7 +169,8 @@ root site, leave `NEXT_PUBLIC_BASE_PATH` unset and update `siteConfig.url`.
 
 - Interactive components include the theme panel, search, starfield,
   clock/moon, gallery, notebook readers, reading progress, the Riemann
-  critical-line animation, and the Advanced Calculus landscape.
+  critical-line animation, the Riemann surface, the surface-convergence
+  animation, and the Advanced Calculus landscape.
 - The night/day/blue-hour themes persist in `localStorage` under `rr-theme`.
 - Motion respects `prefers-reduced-motion`; the starfield becomes a still field
   and reveals stay visible.
