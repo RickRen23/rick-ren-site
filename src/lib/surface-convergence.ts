@@ -14,8 +14,8 @@ const LOBE_CENTER = 1.22;
 const HULL_RADIUS = 1.16;
 const HOLE_RADIUS = .67;
 const TAU = 2 * Math.PI;
-const SECTORS = 40;
-const BANDS = 10;
+const SECTORS = 28;
+const BANDS = 6;
 const clamp = (n: number) => Math.max(0, Math.min(1, n));
 const mix = (a: number, b: number, f: number) => a + (b - a) * f;
 
@@ -102,9 +102,14 @@ type Face = {
   depth: number;
   hue: number;
   opacity: number;
-  spoke: boolean;
-  rim: boolean;
-  band: boolean;
+};
+
+type GridBatch = {
+  hue: number;
+  opacity: number;
+  spokes: Path2D;
+  bands: Path2D;
+  rim: Path2D;
 };
 
 export function paintConvergence(ctx: CanvasRenderingContext2D, width: number, height: number, t: number, view: View) {
@@ -171,16 +176,28 @@ export function paintConvergence(ctx: CanvasRenderingContext2D, width: number, h
   }
 
   const faces: Face[] = [];
+  const grids: GridBatch[] = [];
   const boundaryRays = angles.length - 1;
   for (const [index, tile] of TILES.entries()) {
     const opacity = index === 0 ? .91 + .09 * collect : .91 * (1 - ease(.55, .89, t));
-    if (opacity <= 0) continue;
+    if (opacity <= .015) continue;
     const move = tileMotion(tile, t);
-    const sheets = shaping > 0 ? [-1, 1] : [1];
+    // The surviving tile keeps both sheets for its final, thick capsule.
+    // The three fading tiles use one sheet: their lower copy is almost
+    // entirely hidden from above, so drawing it only doubles the work.
+    const sheets = shaping > 0 && index === 0 ? [-1, 1] : [1];
     for (const side of [-1, 1]) {
       for (const sheet of sheets) {
         const points = angles.map(({ c, s }) => radial.map((r) => surfacePoint(side, c, s, r, sheet, shaping)));
         const vertices = points.map((ray) => ray.map((point) => project(move(point))));
+        const grid: GridBatch = {
+          hue: tile.hue,
+          opacity,
+          spokes: new Path2D(),
+          bands: new Path2D(),
+          rim: new Path2D(),
+        };
+        grids.push(grid);
         for (let u = 0; u < boundaryRays; u++) {
           const { angle, c, s } = angles[u];
           const tileHue = tile.hue + 13 * Math.sin(angle);
@@ -189,9 +206,21 @@ export function paintConvergence(ctx: CanvasRenderingContext2D, width: number, h
             const [a, b, c, d] = [vertices[u][v], vertices[u + 1][v], vertices[u + 1][v + 1], vertices[u][v + 1]];
             const source = points[u][v];
             const hue = mix(tileHue, 248 + 24 * source.x + 12 * source.z, collect);
+            if (u % 2 === 0) {
+              grid.spokes.moveTo(a.x, a.y);
+              grid.spokes.lineTo(d.x, d.y);
+            }
+            if (v % 2 === 0) {
+              grid.bands.moveTo(a.x, a.y);
+              grid.bands.lineTo(b.x, b.y);
+            }
+            if (v === BANDS - 1 && !onSeam) {
+              grid.rim.moveTo(d.x, d.y);
+              grid.rim.lineTo(c.x, c.y);
+            }
             faces.push({
               a, b, c, d, depth: (a.depth + b.depth + c.depth + d.depth) * .25,
-              hue, opacity, spoke: u % 2 === 0, rim: v === BANDS - 1 && !onSeam, band: v % 2 === 0,
+              hue, opacity,
             });
           }
         }
@@ -200,7 +229,7 @@ export function paintConvergence(ctx: CanvasRenderingContext2D, width: number, h
   }
 
   faces.sort((a, b) => a.depth - b.depth);
-  for (const { a, b, c, d, hue, opacity, spoke, rim, band } of faces) {
+  for (const { a, b, c, d, hue, opacity } of faces) {
     const ax = c.x - a.x, ay = c.y - a.y, az = scale * (c.depth - a.depth);
     const bx = d.x - b.x, by = d.y - b.y, bz = scale * (d.depth - b.depth);
     const nx = ay * bz - az * by, ny = az * bx - ax * bz, nz = ax * by - ay * bx;
@@ -218,23 +247,21 @@ export function paintConvergence(ctx: CanvasRenderingContext2D, width: number, h
     ctx.closePath();
     ctx.fillStyle = color;
     ctx.fill();
-    ctx.strokeStyle = color;
-    ctx.lineWidth = .65;
-    ctx.stroke();
-    if (spoke || band) {
-      ctx.beginPath();
-      if (spoke) line(a, d);
-      if (band) line(a, b);
-      ctx.strokeStyle = `hsla(${hue + 7}, 90%, 88%, ${opacity * (.14 + .22 * light)})`;
-      ctx.lineWidth = .68;
-      ctx.stroke();
-    }
-    if (rim && shaping > 0) {
-      ctx.beginPath();
-      line(d, c);
-      ctx.strokeStyle = `hsla(${hue + 8}, 95%, 82%, ${shaping * opacity * .48})`;
-      ctx.lineWidth = 1;
-      ctx.stroke();
+  }
+
+  // One stroke per family instead of one per quad. This keeps the wireframe
+  // legible while removing thousands of canvas state changes per frame.
+  for (const grid of grids) {
+    ctx.strokeStyle = `hsla(${grid.hue + 7}, 90%, 88%, ${grid.opacity * .2})`;
+    ctx.lineWidth = .6;
+    ctx.stroke(grid.spokes);
+    ctx.strokeStyle = `hsla(${grid.hue + 7}, 90%, 88%, ${grid.opacity * .13})`;
+    ctx.lineWidth = .5;
+    ctx.stroke(grid.bands);
+    if (shaping > 0) {
+      ctx.strokeStyle = `hsla(${grid.hue + 8}, 95%, 82%, ${shaping * grid.opacity * .42})`;
+      ctx.lineWidth = .9;
+      ctx.stroke(grid.rim);
     }
   }
 

@@ -8,6 +8,7 @@ const DURATION = 13;
 export default function SurfaceConvergence() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
+  const sliderRef = useRef<HTMLInputElement>(null);
   const size = useRef({ width: 0, height: 0, ratio: 1 });
   const visible = useRef(false);
   const time = useRef(0);
@@ -15,6 +16,12 @@ export default function SurfaceConvergence() {
   const drag = useRef<{ id: number; x: number; y: number; yaw: number; tilt: number } | null>(null);
   const [position, setPosition] = useState(0);
   const [playing, setPlaying] = useState(true);
+
+  function syncSlider(value: number) {
+    if (!sliderRef.current) return;
+    sliderRef.current.value = String(value);
+    sliderRef.current.setAttribute("aria-valuetext", value.toFixed(2));
+  }
 
   const paint = useCallback(() => {
     const context = canvasRef.current?.getContext("2d");
@@ -34,11 +41,12 @@ export default function SurfaceConvergence() {
       time.current = DURATION;
       setPosition(DURATION);
       setPlaying(false);
+      syncSlider(DURATION);
       paint();
     };
     const resize = () => {
       const { width, height } = stage.getBoundingClientRect();
-      const ratio = Math.min(2, window.devicePixelRatio || 1);
+      const ratio = Math.min(1.5, window.devicePixelRatio || 1);
       size.current = { width, height, ratio };
       canvas.width = Math.round(width * ratio);
       canvas.height = Math.round(height * ratio);
@@ -62,19 +70,24 @@ export default function SurfaceConvergence() {
     if (!playing) return;
     let frame = 0;
     let last = performance.now();
-    let lastPaint = last;
+    let lastUi = last;
     const animate = (now: number) => {
       const delta = Math.min(.08, (now - last) / 1000);
       last = now;
       if (visible.current && !document.hidden) {
         time.current = Math.min(DURATION, time.current + delta);
-        if (now - lastPaint >= 1000 / 45 || time.current >= DURATION) {
-          paint();
-          setPosition(time.current);
-          lastPaint = now;
+        paint();
+        if (now - lastUi >= 100) {
+          if (sliderRef.current) {
+            sliderRef.current.value = String(time.current);
+            sliderRef.current.setAttribute("aria-valuetext", time.current.toFixed(2));
+          }
+          lastUi = now;
         }
         if (time.current >= DURATION) {
+          setPosition(DURATION);
           setPlaying(false);
+          syncSlider(DURATION);
           return;
         }
       }
@@ -87,6 +100,7 @@ export default function SurfaceConvergence() {
   function seek(value: number) {
     time.current = value;
     setPosition(value);
+    syncSlider(value);
     paint();
   }
 
@@ -135,13 +149,17 @@ export default function SurfaceConvergence() {
           <div className="surface-controls">
             <button type="button" aria-label={`${action} surface animation`} onClick={() => {
               if (finished) seek(0);
+              else if (playing) {
+                setPosition(time.current);
+                syncSlider(time.current);
+              }
               setPlaying(!playing);
             }}>
               <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
                 {playing ? <path d="M9 5v14m6-14v14" /> : finished ? <path d="M4 11a8 8 0 1 1 3 7m-3-1v-6h6" /> : <path d="m9 5 10 7-10 7Z" />}
               </svg>
             </button>
-            <input type="range" min={0} max={DURATION} step={.01} value={position} aria-label="Surface animation timeline" onChange={(event) => {
+            <input ref={sliderRef} type="range" min={0} max={DURATION} step={.01} defaultValue={0} aria-valuetext="0.00" aria-label="Surface animation timeline" onChange={(event) => {
               setPlaying(false);
               seek(Number(event.target.value));
             }} />

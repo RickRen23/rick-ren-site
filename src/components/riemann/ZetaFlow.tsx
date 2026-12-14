@@ -28,11 +28,14 @@ export default function ZetaFlow() {
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const baseRef = useRef<HTMLCanvasElement | null>(null);
+  const readoutRef = useRef<HTMLSpanElement>(null);
+  const sliderRef = useRef<HTMLInputElement>(null);
+  const pointerRafRef = useRef(0);
+  const pointerRef = useRef<{ x: number; y: number } | null>(null);
   const visibleRef = useRef(false);
   const sizeRef = useRef({ width: 0, height: 0, dpr: 1 });
   const tRef = useRef(INITIAL_T);
   const hasLoopedRef = useRef(false);
-  const [t, setT] = useState(INITIAL_T);
   const [playing, setPlaying] = useState(true);
 
   const render = useCallback((value: number) => {
@@ -98,9 +101,10 @@ export default function ZetaFlow() {
       baseRef.current = base;
     }
 
+    context.setTransform(1, 0, 0, 1, 0, 0);
+    context.clearRect(0, 0, canvas.width, canvas.height);
+    context.drawImage(baseRef.current, 0, 0);
     context.setTransform(dpr, 0, 0, dpr, 0, 0);
-    context.clearRect(0, 0, w, h);
-    context.drawImage(baseRef.current, 0, 0, w, h);
 
     const currentIndex = nearestPointIndex(value);
     const current = data.points[currentIndex];
@@ -110,29 +114,30 @@ export default function ZetaFlow() {
     context.globalCompositeOperation = "lighter";
     context.lineCap = "round";
     context.lineJoin = "round";
+    context.shadowBlur = 0;
     const drawTrail = (from: number, to: number, cycleOffset: number) => {
       const freshness = (index: number) => Math.max(0, Math.min(1, 1 - (value + cycleOffset - data.points[index][0]) / TRAIL_SPAN));
       const color = (fresh: number, opacity: number) => `rgba(${Math.round(128 + fresh * 58)}, ${Math.round(145 + fresh * 99)}, 255, ${Math.pow(fresh, 1.4) * opacity})`;
 
-      // Broad, low-opacity glow in short batches; the fine line below fades
-      // each segment by its age, including where the path doubles back.
-      context.globalCompositeOperation = "lighter";
-      context.shadowColor = "rgba(132, 192, 255, .55)";
-      context.shadowBlur = 16;
-      context.lineWidth = 5;
-      for (let index = from; index < to; index += 8) {
-        const end = Math.min(to, index + 8);
-        context.strokeStyle = color(freshness(Math.floor((index + end) / 2)), .23);
-        path(context, index, end);
-        context.stroke();
-      }
-      context.shadowBlur = 0;
-      context.globalCompositeOperation = "source-over";
-      context.lineWidth = 2;
-      for (let index = from + 1; index <= to; index++) {
-        context.strokeStyle = color(freshness(index), .95);
-        path(context, index - 1, index);
-        context.stroke();
+      // Stroke the trail in a handful of age batches instead of one path per
+      // sample. Three widths fake a soft glow without expensive shadow blurs.
+      const total = to - from;
+      if (total < 2) return;
+      const step = Math.max(1, Math.ceil(total / 14));
+      const passes = [
+        { width: 9, opacity: .055 },
+        { width: 4.5, opacity: .13 },
+        { width: 1.8, opacity: .95 },
+      ];
+      for (const pass of passes) {
+        context.lineWidth = pass.width;
+        for (let index = from; index < to; index += step) {
+          const end = Math.min(to, index + step);
+          const fresh = freshness(Math.floor((index + end) / 2));
+          context.strokeStyle = color(fresh, pass.opacity);
+          path(context, index, end);
+          context.stroke();
+        }
       }
     };
     drawTrail(nearestPointIndex(Math.max(0, value - TRAIL_SPAN)), currentIndex, 0);
@@ -152,12 +157,9 @@ export default function ZetaFlow() {
     context.arc(currentX, currentY, 45, 0, Math.PI * 2);
     context.fill();
     context.fillStyle = "#f3fcff";
-    context.shadowColor = "#9ae7fa";
-    context.shadowBlur = 18;
     context.beginPath();
     context.arc(currentX, currentY, 3.2, 0, Math.PI * 2);
     context.fill();
-    context.shadowBlur = 0;
 
     const distance = Math.min(...zeros.map((zero) => Math.abs(value - zero)));
     const pulse = Math.exp(-Math.pow(distance / .17, 2));
@@ -182,7 +184,7 @@ export default function ZetaFlow() {
     if (!stage || !canvas) return;
     const resize = () => {
       const rect = stage.getBoundingClientRect();
-      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const dpr = Math.min(1.5, window.devicePixelRatio || 1);
       sizeRef.current = { width: rect.width, height: rect.height, dpr };
       canvas.width = Math.round(rect.width * dpr);
       canvas.height = Math.round(rect.height * dpr);
@@ -194,7 +196,11 @@ export default function ZetaFlow() {
     resizeObserver.observe(stage);
     const visibilityObserver = new IntersectionObserver(([entry]) => { visibleRef.current = entry.isIntersecting; });
     visibilityObserver.observe(stage);
-    return () => { resizeObserver.disconnect(); visibilityObserver.disconnect(); };
+    return () => {
+      resizeObserver.disconnect();
+      visibilityObserver.disconnect();
+      if (pointerRafRef.current) cancelAnimationFrame(pointerRafRef.current);
+    };
   }, []);
 
   useEffect(() => {
@@ -209,8 +215,7 @@ export default function ZetaFlow() {
     if (!playing) return;
     let frameId = 0;
     let last = performance.now();
-    let lastPaint = last;
-    let readoutClock = 0;
+    let lastReadout = last;
     const frame = (now: number) => {
       const delta = Math.min(.05, (now - last) / 1000);
       last = now;
@@ -218,9 +223,16 @@ export default function ZetaFlow() {
         const nextT = tRef.current + delta * PARAMETER_SPEED;
         if (nextT >= data.tMax) hasLoopedRef.current = true;
         tRef.current = nextT % data.tMax;
-        if (now - lastPaint >= 1000 / 40) { renderRef.current(tRef.current); lastPaint = now; }
-        readoutClock += delta;
-        if (readoutClock >= .1) { setT(tRef.current); readoutClock = 0; }
+        renderRef.current(tRef.current);
+        if (now - lastReadout >= 100) {
+          const next = tRef.current;
+          if (readoutRef.current) readoutRef.current.textContent = `t = ${next.toFixed(2)}`;
+          if (sliderRef.current) {
+            sliderRef.current.value = String(next);
+            sliderRef.current.setAttribute("aria-valuetext", next.toFixed(2));
+          }
+          lastReadout = now;
+        }
       }
       frameId = requestAnimationFrame(frame);
     };
@@ -233,37 +245,60 @@ export default function ZetaFlow() {
     setPlaying(false);
     hasLoopedRef.current = false;
     tRef.current = value;
-    setT(value);
     renderRef.current(value);
+    if (readoutRef.current) readoutRef.current.textContent = `t = ${value.toFixed(2)}`;
+    if (sliderRef.current) {
+      sliderRef.current.setAttribute("aria-valuetext", value.toFixed(2));
+    }
   };
 
   const toggle = () => {
-    if (playing) setT(tRef.current);
+    if (playing) {
+      const current = tRef.current;
+      if (readoutRef.current) readoutRef.current.textContent = `t = ${current.toFixed(2)}`;
+      if (sliderRef.current) {
+        sliderRef.current.value = String(current);
+        sliderRef.current.setAttribute("aria-valuetext", current.toFixed(2));
+      }
+    }
     if (!playing && tRef.current >= data.tMax - .01) {
       tRef.current = 0;
       hasLoopedRef.current = false;
-      setT(0);
       renderRef.current(0);
+      if (readoutRef.current) readoutRef.current.textContent = "t = 0.00";
+      if (sliderRef.current) {
+        sliderRef.current.value = "0";
+        sliderRef.current.setAttribute("aria-valuetext", "0.00");
+      }
     }
     setPlaying((value) => !value);
+  };
+
+  const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    pointerRef.current = { x: event.clientX - rect.left, y: event.clientY - rect.top };
+    if (pointerRafRef.current) return;
+    pointerRafRef.current = requestAnimationFrame(() => {
+      pointerRafRef.current = 0;
+      const stage = stageRef.current;
+      if (!stage || !pointerRef.current) return;
+      stage.style.setProperty("--zeta-pointer-x", `${pointerRef.current.x}px`);
+      stage.style.setProperty("--zeta-pointer-y", `${pointerRef.current.y}px`);
+    });
   };
 
   return (
     <figure className="zeta-flow">
       <div className="zeta-flow-head">
         <span className="zeta-flow-formula">ζ(½ + it)</span>
-        <span className="zeta-flow-readout">t = {t.toFixed(2)}</span>
+        <span className="zeta-flow-readout" ref={readoutRef}>t = {INITIAL_T.toFixed(2)}</span>
       </div>
-      <div className="zeta-flow-stage" ref={stageRef} onPointerMove={(event) => {
-        const rect = event.currentTarget.getBoundingClientRect();
-        event.currentTarget.style.setProperty("--zeta-pointer-x", `${event.clientX - rect.left}px`);
-        event.currentTarget.style.setProperty("--zeta-pointer-y", `${event.clientY - rect.top}px`);
-      }}>
+      <div className="zeta-flow-stage" ref={stageRef} onPointerMove={handlePointerMove}>
         <canvas ref={canvasRef} className="zeta-flow-canvas" role="img" aria-label={riemannCopy.zetaAlt} />
       </div>
       <div className="zeta-flow-controls">
         <button type="button" className="zeta-flow-play" onClick={toggle}>{playing ? "Pause" : "Play"}</button>
-        <input className="zeta-flow-slider" type="range" min={0} max={data.tMax} step={.01} value={t} onChange={scrub} aria-label="Parameter t along the critical line" aria-valuetext={t.toFixed(2)} />
+        <input className="zeta-flow-slider" ref={sliderRef} type="range" min={0} max={data.tMax} step={.01} defaultValue={INITIAL_T} onChange={scrub} aria-label="Parameter t along the critical line" aria-valuetext={INITIAL_T.toFixed(2)} />
         <span className="zeta-flow-range">0 — {data.tMax}</span>
       </div>
     </figure>
