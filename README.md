@@ -94,10 +94,11 @@ public/           images, OG card, favicon, .nojekyll
   ζ(s) domain-coloring backdrop is `public/images/zeta-domain.webp`, with the
   critical-line trace in `src/content/zeta-critical-line.json`.
 - **Riemann surface:** `src/components/riemann/RiemannSurface.tsx` renders the
-  helicoid `w = log z` over 2.5 turns with Three.js. Drag or use the arrow keys
-  to orbit, and use the on-canvas buttons to pause or reset. The copy and canvas
-  alt text are in `src/content/riemann.ts`. It has no generated image asset; if
-  WebGL is unavailable it falls back to a text panel.
+  helicoid `w = log z` over 2.5 turns with Three.js as a full-width visual, with
+  no explanatory prose. Drag or use the arrow keys to orbit, and use the
+  on-canvas buttons to pause or reset. The canvas alt text lives in
+  `src/content/riemann.ts`. It has no generated image asset; if WebGL is
+  unavailable it falls back to a short text panel.
 - **Contact:** no email address or mail form is displayed. The contact page
   links to the public notebook and GitHub, configured in `src/content/site.ts`.
 - **About:** the current study is Advanced Calculus; DRP reading is prospective,

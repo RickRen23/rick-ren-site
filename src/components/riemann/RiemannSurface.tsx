@@ -473,107 +473,60 @@ export default function RiemannSurface() {
   }, []);
 
   return (
-    <section className="riemann-surface-section" id="riemann-surface" aria-labelledby="riemann-surface-title">
+    <section className="riemann-surface-section" id="riemann-surface" aria-label="Riemann surface of log z">
       <div className="shell">
-        <div className="rsp-layout">
-          <div className="rsp-copy">
-            <p className="eyebrow">Riemann surface · log z</p>
-            <h2 id="riemann-surface-title">
-              One point.
-              <br />
-              <em>Every</em> logarithm.
-            </h2>
-            <p className="rsp-lede">
-              The logarithm cannot be single-valued on the punctured plane. Lift it to this surface
-              and the obstruction becomes geometry: every turn around <span className="math">z = 0</span>{" "}
-              adds <span className="math">2πi</span>, and the surface remembers which sheet you are on.
-            </p>
-            <p className="rsp-zh">绕原点一周，就多出一层 2πi。多值不是缺陷，是曲面的形状。</p>
-            <dl className="rsp-facts">
-              <div>
-                <dt>Lift</dt>
-                <dd>w = ln r + iθ</dd>
-              </div>
-              <div>
-                <dt>One turn</dt>
-                <dd>θ ↦ θ + 2π</dd>
-              </div>
-              <div>
-                <dt>Projection</dt>
-                <dd>z = r e<sup>iθ</sup></dd>
-              </div>
-            </dl>
+        <figure className={`rsp-scene${ready ? " is-ready" : ""}${failed ? " is-failed" : ""}`}>
+          <div className="rsp-stage" ref={stageRef}>
+            <canvas
+              ref={canvasRef}
+              className="rsp-canvas"
+              tabIndex={0}
+              role="img"
+              aria-label={riemannCopy.riemannSurfaceAlt}
+              onKeyDown={(event) => {
+                if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(event.key)) return;
+                event.preventDefault();
+                keyRef.current(event.key);
+              }}
+            />
+            {!ready && !failed ? <p className="rsp-loading">Threading the sheets…</p> : null}
+            {failed ? <p className="rsp-fallback">The surface needs WebGL to appear.</p> : null}
+            {ready ? (
+              <>
+                <div className="rsp-formula" aria-hidden="true">
+                  <span>w = log z</span>
+                  <small>ln r + iθ</small>
+                </div>
+                <div className="rsp-controls">
+                  <button
+                    type="button"
+                    aria-label={running ? "Pause surface rotation" : "Play surface rotation"}
+                    onClick={() => setRunning((value) => !value)}
+                  >
+                    <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                      {running ? <path d="M9 5v14m6-14v14" /> : <path d="m9 5 10 7-10 7Z" />}
+                    </svg>
+                    <span>{running ? "Pause" : "Play"}</span>
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Reset surface view"
+                    onClick={() => resetRef.current()}
+                  >
+                    <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M4 11a8 8 0 1 1 3 7m-3-1v-6h6" />
+                    </svg>
+                    <span>Reset view</span>
+                  </button>
+                </div>
+                <p className="rsp-hint" aria-hidden="true">drag to orbit</p>
+              </>
+            ) : null}
           </div>
-
-          <figure className={`rsp-scene${ready ? " is-ready" : ""}${failed ? " is-failed" : ""}`}>
-            <div className="rsp-stage" ref={stageRef}>
-              <canvas
-                ref={canvasRef}
-                className="rsp-canvas"
-                tabIndex={0}
-                role="img"
-                aria-label={riemannCopy.riemannSurfaceAlt}
-                onKeyDown={(event) => {
-                  if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(event.key)) return;
-                  event.preventDefault();
-                  keyRef.current(event.key);
-                }}
-              />
-              {!ready && !failed ? <p className="rsp-loading">Threading the sheets…</p> : null}
-              {failed ? (
-                <p className="rsp-fallback">
-                  The surface needs WebGL to appear. It is the helicoid of log z, winding around
-                  the puncture at the origin.
-                </p>
-              ) : null}
-              {ready ? (
-                <>
-                  <div className="rsp-formula" aria-hidden="true">
-                    <span>w = log z</span>
-                    <small>ln r + iθ</small>
-                  </div>
-                  <div className="rsp-pair" aria-hidden="true">
-                    <span>
-                      <i className="rsp-dot rsp-dot-a" />w
-                    </span>
-                    <span>
-                      <i className="rsp-dot rsp-dot-b" />w + 2πi
-                    </span>
-                    <em>same z</em>
-                  </div>
-                  <div className="rsp-controls">
-                    <button
-                      type="button"
-                      aria-label={running ? "Pause surface rotation" : "Play surface rotation"}
-                      onClick={() => setRunning((value) => !value)}
-                    >
-                      <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-                        {running ? <path d="M9 5v14m6-14v14" /> : <path d="m9 5 10 7-10 7Z" />}
-                      </svg>
-                      <span>{running ? "Pause" : "Play"}</span>
-                    </button>
-                    <button
-                      type="button"
-                      aria-label="Reset surface view"
-                      onClick={() => resetRef.current()}
-                    >
-                      <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M4 11a8 8 0 1 1 3 7m-3-1v-6h6" />
-                      </svg>
-                      <span>Reset view</span>
-                    </button>
-                  </div>
-                  <p className="rsp-hint" aria-hidden="true">drag to orbit</p>
-                </>
-              ) : null}
-            </div>
-            <figcaption className="sr-only">
-              An interactive helicoid representing the Riemann surface of the logarithm. Two
-              glowing points vertically aligned on the surface have the same projection z but
-              values of log z differing by 2πi.
-            </figcaption>
-          </figure>
-        </div>
+          <figcaption className="sr-only">
+            An interactive helicoid representing the Riemann surface of the logarithm.
+          </figcaption>
+        </figure>
       </div>
     </section>
   );
