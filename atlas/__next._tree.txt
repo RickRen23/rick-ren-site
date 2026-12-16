@@ -1,5 +1,5 @@
-:HL["/rick-ren-site/_next/static/chunks/1zyqh0kh-zc_y.css","style"]
+:HL["/rick-ren-site/_next/static/chunks/290z4ii318e9k.css","style"]
 :HC["/",""]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"atlas","h":64,"c":"$Q2"}]]
-0:{"b":"T-t1gqAVdW9010vIeACVp","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"KgQpOA64vxf-sWrfuNkMq","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
