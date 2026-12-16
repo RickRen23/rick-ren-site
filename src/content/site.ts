@@ -15,7 +15,6 @@ export const siteConfig = {
     { label: "Notes", href: "/notes/" },
     { label: "Writing", href: "/writing/" },
     { label: "Gallery", href: "/gallery/" },
-    { label: "Atlas", href: "/atlas/" },
     { label: "About", href: "/about/" },
     { label: "Contact", href: "/contact/" },
   ],

@@ -6,9 +6,8 @@ import NotebookPreview from "@/components/NotebookPreview";
 import PostCard from "@/components/PostCard";
 import Reveal from "@/components/Reveal";
 import SectionHead from "@/components/SectionHead";
-import RiemannPanel from "@/components/riemann/RiemannPanel";
 import RiemannSurface from "@/components/riemann/RiemannSurface";
-import SurfaceConvergence from "@/components/SurfaceConvergence";
+import AtlasGallery from "@/components/atlas/AtlasGallery";
 import { gallery } from "@/content/gallery";
 import { siteConfig } from "@/content/site";
 import { getPostMetas } from "@/lib/posts";
@@ -27,11 +26,11 @@ export default function HomePage() {
     <>
       <Hero />
 
-      <RiemannPanel />
-
       <RiemannSurface />
 
-      <SurfaceConvergence />
+      <section id="atlas" className="atlas-home" aria-label="Atlas">
+        <AtlasGallery />
+      </section>
 
       <section className="section" aria-labelledby="writing-home-title">
         <div className="shell">

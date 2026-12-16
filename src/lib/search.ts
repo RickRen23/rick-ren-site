@@ -27,7 +27,7 @@ export function getSearchItems(): SearchItem[] {
       title: "Atlas",
       description: "Hopf fibration, Calabi–Yau quintic, Klein bottle, Enneper surface.",
       keywords: "Hopf fibration Calabi Yau quintic Klein bottle Enneper minimal surface topology geometry 拓扑 微分几何 卡拉比丘 克莱因瓶",
-      href: "/atlas/",
+      href: "/#atlas",
       type: "page",
     },
     {
@@ -80,16 +80,10 @@ export function getSearchItems(): SearchItem[] {
     ...noteItems,
     ...visualItems,
     {
-      title: "Surface convergence",
-      description: "",
-      keywords: "topology geometry genus two double torus two openings colored squares 曲面 拓扑 方格 双孔",
-      href: "/#calculus",
-      type: "page",
-    },
-    {
-      title: "The Riemann function",
-      description: "A parameterized animation of ζ(½ + it) along the critical line.",
-      href: "/#riemann",
+      title: "The Riemann surface",
+      description: "An interactive helicoid for log z, with a seam winding around the puncture.",
+      keywords: "Riemann surface log z helicoid complex analysis branch point 黎曼面 复分析",
+      href: "/#riemann-surface",
       type: "riemann",
     },
   ];

@@ -56,9 +56,6 @@ License texts:
 
 ## Generated artwork
 
-- `src/components/SurfaceConvergence.tsx` — original geometric animation of
-  four squares converging into a surface with two openings.
-
 - `src/components/atlas/` — original Three.js scenes built for this site:
   the Hopf fibration via stereographic projection of S³, a five-fold Fermat
   quintic slice following the public CaleTZ / RoyalSpades Calabi–Yau

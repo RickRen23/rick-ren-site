@@ -64,8 +64,11 @@ try {
     (await page.getByRole("link", { name: /Read the notes/i }).getAttribute("href")).endsWith("/notes/"),
     "read the notes opens the new notebook reading page",
   );
-  check((await page.locator("#riemann").count()) === 1, "Riemann section present");
-  check((await page.locator(".zeta-flow-canvas").count()) === 1, "Riemann parameter animation present");
+  check((await page.locator("#riemann").count()) === 0, "the zeta animation is no longer on the home page");
+  check((await page.locator("#calculus").count()) === 0, "the surface-convergence animation is no longer on the home page");
+  check((await page.locator("#riemann-surface .rsp-canvas").count()) === 1, "Riemann surface is present");
+  check((await page.locator("#atlas .atlas-scene").count()) === 4, "the four Atlas scenes are on the home page");
+  check((await page.locator(".desktop-nav a[href$='/atlas/']").count()) === 0, "Atlas is no longer a separate primary-nav item");
   check((await overflow(page)) <= 1, "desktop home has no horizontal overflow");
   check((await page.locator('a[href^="mailto:"]').count()) === 0, "home does not expose an email address");
   check((await page.locator('.desktop-nav a[href$="/notes/"]').count()) === 1, "Notes is in the primary navigation");
@@ -115,22 +118,10 @@ try {
   await page.getByRole("button", { name: "Search", exact: true }).click();
   await page.getByRole("textbox", { name: "Search" }).fill("Calabi");
   await page.waitForTimeout(300);
-  check((await page.locator('.search-result[href$="/atlas/"]').count()) > 0, "search finds the Atlas page");
+  check((await page.locator('.search-result[href$="/#atlas"]').count()) > 0, "search finds the Atlas scenes on the home page");
   await page.keyboard.press("Escape");
 
   await open(page, "/");
-  const riemann = page.locator("#riemann");
-  await riemann.scrollIntoViewIfNeeded();
-  await riemann.locator(".zeta-flow-canvas").waitFor();
-  await riemann.getByRole("button", { name: "Pause", exact: true }).click();
-  check((await riemann.getByRole("button", { name: "Play", exact: true }).count()) === 1, "Riemann animation pauses");
-  await page.locator(".zeta-flow-slider").focus();
-  await page.keyboard.press("End");
-  await page.waitForTimeout(200);
-  const afterTrace = await page.locator(".zeta-flow-readout").innerText();
-  check(afterTrace.includes("40.00"), "Riemann parameter slider scrubs the path");
-  await page.screenshot({ path: `${SHOTS}/riemann-flow-1440.png`, fullPage: false });
-
   const surface = page.locator("#riemann-surface");
   await surface.scrollIntoViewIfNeeded();
   await page.locator(".rsp-scene.is-ready").waitFor({ timeout: 30000 });
@@ -148,10 +139,8 @@ try {
   await page.waitForTimeout(300);
   await surface.screenshot({ path: `${SHOTS}/riemann-surface-1440.png` });
 
-  await open(page, "/atlas/");
-  check((await page.title()).includes("Atlas"), "atlas title is present");
-  check((await page.locator(".atlas-scene").count()) === 4, "atlas contains four visual scenes");
-  check((await page.locator(".atlas-rail a").count()) === 4, "atlas has a four-part index");
+  check((await page.locator(".atlas-rail").count()) === 0, "no fixed Atlas rail floats over the home page");
+  check((await page.locator(".atlas-scene").count()) === 4, "the home page contains four Atlas scenes");
   check(
     (await page.locator(".atlas-scene p:not(.atlas-notation)").count()) === 0,
     "atlas has no explanatory copy",
@@ -164,7 +153,11 @@ try {
     check((await scene.locator('canvas[role="img"]').count()) === 1, `${id} has a WebGL canvas`);
     await scene.screenshot({ path: `${SHOTS}/atlas-${id}-1440.png` });
   }
-  check((await overflow(page)) <= 1, "atlas has no horizontal overflow");
+  check((await overflow(page)) <= 1, "the home page with Atlas has no horizontal overflow");
+
+  await page.goto(`${BASE}/atlas/`, { waitUntil: "domcontentloaded", timeout: 60000 });
+  await page.waitForURL(`${BASE}/#atlas`, { timeout: 10000, waitUntil: "domcontentloaded" });
+  check((await page.locator("#atlas .atlas-scene").count()) === 4, "the old Atlas URL redirects to the home page");
 
   await open(page, "/gallery/");
   await revealAll(page);
@@ -228,7 +221,7 @@ try {
 
   for (const width of [390, 320]) {
     await page.setViewportSize({ width, height: 844 });
-    for (const route of ["/", "/notes/", "/gallery/", "/atlas/", "/about/", "/contact/"]) {
+    for (const route of ["/", "/notes/", "/gallery/", "/about/", "/contact/"]) {
       await open(page, route);
       check((await overflow(page)) <= 1, `${route} has no horizontal overflow at ${width}px`);
     }
@@ -257,12 +250,11 @@ try {
     (await reducedPage.getByRole("button", { name: "Play surface rotation" }).count()) === 1,
     "reduced motion starts the Riemann surface paused",
   );
-  await reducedPage.goto(`${BASE}/atlas/`, { waitUntil: "domcontentloaded", timeout: 60000 });
-  await reducedPage.waitForLoadState("load");
-  await reducedPage.waitForTimeout(500);
-  check((await overflow(reducedPage)) <= 1, "reduced-motion atlas has no horizontal overflow");
-  await reducedPage.locator("#hopf").scrollIntoViewIfNeeded();
-  await reducedPage.locator('#hopf .atlas-stage[data-ready="true"]').waitFor({ timeout: 30000 });
+  for (const id of ["hopf", "calabi-yau", "klein", "enneper"]) {
+    await reducedPage.locator(`#${id}`).scrollIntoViewIfNeeded();
+    await reducedPage.locator(`#${id} .atlas-stage[data-ready="true"]`).waitFor({ timeout: 30000 });
+  }
+  check((await overflow(reducedPage)) <= 1, "reduced-motion home with Atlas has no horizontal overflow");
   check((await reducedPage.locator(".atlas-stage[data-ready='true']").count()) === 4, "atlas renders in reduced motion");
   await reduced.close();
 

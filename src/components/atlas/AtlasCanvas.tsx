@@ -28,14 +28,35 @@ export default function AtlasCanvas({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [active, setActive] = useState(false);
   const x = position[0];
   const y = position[1];
   const z = position[2];
 
   useEffect(() => {
     const stage = stageRef.current;
+    if (!stage) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setActive(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setActive(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "280px 0px" },
+    );
+    observer.observe(stage);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const stage = stageRef.current;
     const canvas = canvasRef.current;
-    if (!stage || !canvas) return;
+    if (!stage || !canvas || !active) return;
 
     let disposed = false;
     let teardown = () => {};
@@ -260,7 +281,7 @@ export default function AtlasCanvas({
       disposed = true;
       teardown();
     };
-  }, [autoRotateSpeed, build, fov, x, y, z]);
+  }, [active, autoRotateSpeed, build, fov, x, y, z]);
 
   return (
     <div className="atlas-stage" ref={stageRef} data-ready={ready ? "true" : "false"}>

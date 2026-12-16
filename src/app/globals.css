@@ -3420,23 +3420,10 @@ body::-webkit-scrollbar-thumb {
 }
 
 /* Atlas — four forms, no commentary. */
-body:has(.atlas-page) {
-  --background: #05070d;
-  --foreground: #eaf1ff;
-  --muted: rgba(222, 234, 255, .62);
-  --line: rgba(176, 200, 255, .13);
-  --header: rgba(5, 7, 13, .68);
-  --surface: #0b0f1a;
-  --accent: #b9d7ff;
-  --glow-cool: rgba(88, 132, 255, .16);
-  background: var(--background);
-  color: var(--foreground);
-}
-.atlas-page {
+.atlas-home {
   position: relative;
   isolation: isolate;
-  background: #05070d;
-  color: #eaf1ff;
+  scroll-margin-top: 74px;
 }
 .atlas-gallery { position: relative; }
 .atlas-scene {
@@ -3555,61 +3542,6 @@ body:has(.atlas-page) {
   letter-spacing: .26em;
   pointer-events: none;
 }
-.atlas-rail {
-  position: fixed;
-  top: 50%;
-  left: clamp(16px, 2.4vw, 34px);
-  z-index: 40;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 17px;
-  padding: 14px 7px;
-  border: 1px solid rgba(178, 203, 255, .11);
-  border-radius: 999px;
-  background: rgba(5, 8, 16, .48);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
-  transform: translateY(-50%);
-}
-.atlas-rail a {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  color: rgba(206, 222, 251, .4);
-  font-family: var(--font-serif);
-  font-size: 12px;
-  letter-spacing: .08em;
-  line-height: 1;
-  text-decoration: none;
-  transition: color .35s ease, gap .35s var(--ease);
-}
-.atlas-rail i {
-  display: block;
-  width: 1px;
-  height: 22px;
-  background: currentColor;
-  opacity: .35;
-  transition: height .4s var(--ease), opacity .35s ease;
-}
-.atlas-rail a:hover,
-.atlas-rail a[aria-current="location"] {
-  gap: 10px;
-  color: rgba(235, 245, 255, .96);
-}
-.atlas-rail a[aria-current="location"] i {
-  height: 34px;
-  opacity: .9;
-}
-.atlas-rail a:focus-visible {
-  border-radius: 999px;
-  outline: 1px solid rgba(190, 214, 255, .55);
-  outline-offset: 4px;
-}
-@media (max-width: 1080px) {
-  .atlas-rail { display: none; }
-}
 @media (max-width: 720px) {
   .atlas-scene {
     display: flex;
@@ -3633,5 +3565,4 @@ body:has(.atlas-page) {
 }
 @media (prefers-reduced-motion: reduce) {
   .atlas-stage { transition: none; }
-  .atlas-rail a, .atlas-rail i { transition: none; }
 }
