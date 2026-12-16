@@ -59,6 +59,14 @@ License texts:
 - `src/components/SurfaceConvergence.tsx` — original geometric animation of
   four squares converging into a surface with two openings.
 
+- `src/components/atlas/` — original Three.js scenes built for this site:
+  the Hopf fibration via stereographic projection of S³, a five-fold Fermat
+  quintic slice following the public CaleTZ / RoyalSpades Calabi–Yau
+  parametrization, the figure-eight Klein bottle immersion, and Enneper's
+  minimal surface. The formula adaptations are credited to those public
+  mathematical visualizations; all scene code, materials, lighting, and copy
+  here are original. No external images are used.
+
 - `public/og.png` — original composition generated with Python and Pillow for
   this site.
 - `public/images/zeta-domain.webp` — domain coloring of the Riemann zeta
@@ -72,9 +80,9 @@ License texts:
 
 ## Software
 
-The site is built with Next.js, React, TypeScript, Fontsource, gray-matter,
-react-markdown, remark-gfm, rehype-highlight, and rehype-slug. Their licenses
-apply to their respective packages; see `node_modules` or the upstream
+The site is built with Next.js, React, TypeScript, Three.js, Fontsource,
+gray-matter, react-markdown, remark-gfm, rehype-highlight, and rehype-slug. Their
+licenses apply to their respective packages; see `node_modules` or the upstream
 repositories for details.
 
 ## Editorial

@@ -112,6 +112,12 @@ try {
   await page.waitForTimeout(200);
   check((await page.locator("dialog.search-dialog").count()) === 0, "search closes with Escape");
 
+  await page.getByRole("button", { name: "Search", exact: true }).click();
+  await page.getByRole("textbox", { name: "Search" }).fill("Calabi");
+  await page.waitForTimeout(300);
+  check((await page.locator('.search-result[href$="/atlas/"]').count()) > 0, "search finds the Atlas page");
+  await page.keyboard.press("Escape");
+
   await open(page, "/");
   const riemann = page.locator("#riemann");
   await riemann.scrollIntoViewIfNeeded();
@@ -141,6 +147,24 @@ try {
   await surface.getByRole("button", { name: "Reset surface view" }).click();
   await page.waitForTimeout(300);
   await surface.screenshot({ path: `${SHOTS}/riemann-surface-1440.png` });
+
+  await open(page, "/atlas/");
+  check((await page.title()).includes("Atlas"), "atlas title is present");
+  check((await page.locator(".atlas-scene").count()) === 4, "atlas contains four visual scenes");
+  check((await page.locator(".atlas-rail a").count()) === 4, "atlas has a four-part index");
+  check(
+    (await page.locator(".atlas-scene p:not(.atlas-notation)").count()) === 0,
+    "atlas has no explanatory copy",
+  );
+  for (const id of ["hopf", "calabi-yau", "klein", "enneper"]) {
+    const scene = page.locator(`#${id}`);
+    await scene.scrollIntoViewIfNeeded();
+    await scene.locator('.atlas-stage[data-ready="true"]').waitFor({ timeout: 30000 });
+    await page.waitForTimeout(600);
+    check((await scene.locator('canvas[role="img"]').count()) === 1, `${id} has a WebGL canvas`);
+    await scene.screenshot({ path: `${SHOTS}/atlas-${id}-1440.png` });
+  }
+  check((await overflow(page)) <= 1, "atlas has no horizontal overflow");
 
   await open(page, "/gallery/");
   await revealAll(page);
@@ -204,7 +228,7 @@ try {
 
   for (const width of [390, 320]) {
     await page.setViewportSize({ width, height: 844 });
-    for (const route of ["/", "/notes/", "/gallery/", "/about/", "/contact/"]) {
+    for (const route of ["/", "/notes/", "/gallery/", "/atlas/", "/about/", "/contact/"]) {
       await open(page, route);
       check((await overflow(page)) <= 1, `${route} has no horizontal overflow at ${width}px`);
     }
@@ -233,6 +257,13 @@ try {
     (await reducedPage.getByRole("button", { name: "Play surface rotation" }).count()) === 1,
     "reduced motion starts the Riemann surface paused",
   );
+  await reducedPage.goto(`${BASE}/atlas/`, { waitUntil: "domcontentloaded", timeout: 60000 });
+  await reducedPage.waitForLoadState("load");
+  await reducedPage.waitForTimeout(500);
+  check((await overflow(reducedPage)) <= 1, "reduced-motion atlas has no horizontal overflow");
+  await reducedPage.locator("#hopf").scrollIntoViewIfNeeded();
+  await reducedPage.locator('#hopf .atlas-stage[data-ready="true"]').waitFor({ timeout: 30000 });
+  check((await reducedPage.locator(".atlas-stage[data-ready='true']").count()) === 4, "atlas renders in reduced motion");
   await reduced.close();
 
   const report = {

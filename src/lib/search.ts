@@ -24,6 +24,13 @@ export function getSearchItems(): SearchItem[] {
       type: "page",
     },
     {
+      title: "Atlas",
+      description: "Hopf fibration, Calabi–Yau quintic, Klein bottle, Enneper surface.",
+      keywords: "Hopf fibration Calabi Yau quintic Klein bottle Enneper minimal surface topology geometry 拓扑 微分几何 卡拉比丘 克莱因瓶",
+      href: "/atlas/",
+      type: "page",
+    },
+    {
       title: "Notes",
       description: "Advanced Calculus: selected pages from Rick's working mathematics notebook.",
       href: "/notes/",
