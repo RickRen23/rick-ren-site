@@ -1,0 +1,4 @@
+User-Agent: *
+Allow: /
+
+Sitemap: https://rickren23.github.io/rick-ren-site/sitemap.xml

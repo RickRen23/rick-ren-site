@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" role="img" aria-labelledby="title desc">
+  <title id="title">Loops on a torus and the fundamental group</title>
+  <desc id="desc">A torus with two non-contractible loops and one contractible loop, illustrating the fundamental group of the torus.</desc>
+  <defs>
+    <radialGradient id="bg3" cx="55%" cy="30%" r="88%">
+      <stop offset="0%" stop-color="#141c1c"/>
+      <stop offset="100%" stop-color="#080b0c"/>
+    </radialGradient>
+    <linearGradient id="line3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e6eadf"/>
+      <stop offset="55%" stop-color="#b8c8b8"/>
+      <stop offset="100%" stop-color="#7f9a85"/>
+    </linearGradient>
+    <filter id="glow3" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="grid3" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#d6dfcd" stroke-opacity=".04"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="620" rx="18" fill="url(#bg3)"/>
+  <rect width="1200" height="620" rx="18" fill="url(#grid3)"/>
+  <rect x="1" y="1" width="1198" height="618" rx="18" fill="none" stroke="#d6dfcd" stroke-opacity=".12"/>
+
+  <text x="64" y="62" fill="#d6dfcd" font-family="'Instrument Sans', Arial, sans-serif" font-size="13" letter-spacing="4">TOPOLOGY / FIGURE 03</text>
+  <text x="64" y="110" fill="#ece9e3" font-family="Georgia, 'Times New Roman', serif" font-size="38" font-style="italic">A loop remembers where it is.</text>
+  <text x="64" y="143" fill="#8e9c91" font-family="'Instrument Sans', Arial, sans-serif" font-size="14">Some loops can shrink to a point. Some are held in place by a hole.</text>
+
+  <g fill="none" stroke="url(#line3)" stroke-width="2" stroke-linecap="round" filter="url(#glow3)">
+    <ellipse cx="598" cy="356" rx="238" ry="142"/>
+    <ellipse cx="598" cy="356" rx="82" ry="34"/>
+    <path d="M428 306 Q598 248 768 306" stroke-opacity=".38"/>
+    <path d="M414 356 Q598 402 782 356" stroke-opacity=".26"/>
+    <path d="M428 406 Q598 464 768 406" stroke-opacity=".38"/>
+    <path d="M508 246 Q474 356 508 466" stroke-opacity=".28"/>
+    <path d="M688 246 Q722 356 688 466" stroke-opacity=".28"/>
+  </g>
+
+  <!-- longitude a -->
+  <g fill="none" stroke="#d6dfcd" stroke-width="2.6" stroke-linecap="round" filter="url(#glow3)">
+    <path d="M420 356 Q598 424 776 356"/>
+    <path d="M768 350 L780 356 L768 362"/>
+  </g>
+  <text x="386" y="392" fill="#d6dfcd" font-family="Georgia, 'Times New Roman', serif" font-size="25" font-style="italic">a</text>
+  <text x="344" y="418" fill="#8e9c91" font-family="'Instrument Sans', Arial, sans-serif" font-size="9" letter-spacing="1.6">AROUND THE HOLE</text>
+
+  <!-- meridian b -->
+  <g fill="none" stroke="#d6dfcd" stroke-width="2.6" stroke-linecap="round" filter="url(#glow3)">
+    <ellipse cx="598" cy="356" rx="56" ry="118"/>
+    <path d="M598 244 L598 232" stroke-opacity=".5"/>
+  </g>
+  <text x="664" y="248" fill="#d6dfcd" font-family="Georgia, 'Times New Roman', serif" font-size="25" font-style="italic">b</text>
+  <text x="694" y="270" fill="#8e9c91" font-family="'Instrument Sans', Arial, sans-serif" font-size="9" letter-spacing="1.6">AROUND THE TUBE</text>
+
+  <!-- contractible loop c -->
+  <g fill="none" stroke="#8e9c91" stroke-width="1.7" stroke-linecap="round">
+    <circle cx="470" cy="470" r="30" stroke-dasharray="4 5"/>
+    <path d="M470 470 L470 470" stroke-width="4"/>
+    <circle cx="470" cy="470" r="3.2" fill="#8e9c91" stroke="none"/>
+  </g>
+  <text x="432" y="526" fill="#8e9c91" font-family="Georgia, 'Times New Roman', serif" font-size="21" font-style="italic">c</text>
+  <text x="466" y="524" fill="#5f6d63" font-family="'Instrument Sans', Arial, sans-serif" font-size="9" letter-spacing="1.5">CONTRACTIBLE</text>
+
+  <g fill="none" stroke="#d6dfcd" stroke-opacity=".26">
+    <path d="M916 184 V508"/>
+  </g>
+  <text x="948" y="220" fill="#8e9c91" font-family="'Instrument Sans', Arial, sans-serif" font-size="10" letter-spacing="2">THE INVARIANT</text>
+  <text x="948" y="278" fill="#ece9e3" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-style="italic">π₁(T²)</text>
+  <text x="948" y="326" fill="#ece9e3" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-style="italic">≅ ℤ × ℤ</text>
+  <text x="948" y="374" fill="#8e9c91" font-family="'Instrument Sans', Arial, sans-serif" font-size="12" line-height="1.5">Two independent directions.</text>
+  <text x="948" y="396" fill="#5f6d63" font-family="'Instrument Sans', Arial, sans-serif" font-size="10">Everything else is a combination.</text>
+  <text x="948" y="456" fill="#d6dfcd" font-family="'Instrument Sans', Arial, sans-serif" font-size="10" letter-spacing="1.2">c ≃ 0</text>
+  <text x="948" y="480" fill="#8e9c91" font-family="'Instrument Sans', Arial, sans-serif" font-size="10" letter-spacing="1.2">a, b ≄ 0</text>
+
+  <g fill="none" stroke="#d6dfcd" stroke-opacity=".3">
+    <path d="M64 566 H1136"/>
+  </g>
+  <text x="64" y="596" fill="#5f6d63" font-family="'Instrument Sans', Arial, sans-serif" font-size="11" letter-spacing="1.5">THE HOLE IS NOT DRAWN. IT IS DETECTED.</text>
+</svg>
